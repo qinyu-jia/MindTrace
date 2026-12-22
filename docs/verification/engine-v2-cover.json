@@ -1,0 +1,171 @@
+{
+  "cover_v2": {
+    "events": [
+      {
+        "seq": 3,
+        "tic": 104,
+        "kind": "fire",
+        "actor": 1,
+        "target": 0,
+        "x": 210.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 4,
+        "tic": 108,
+        "kind": "damage",
+        "actor": 1,
+        "target": 2,
+        "x": -164.0,
+        "y": 0.0,
+        "vx": -180.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 10,
+        "splash": 0
+      },
+      {
+        "seq": 5,
+        "tic": 118,
+        "kind": "fire",
+        "actor": 1,
+        "target": 0,
+        "x": 210.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 6,
+        "tic": 132,
+        "kind": "fire",
+        "actor": 1,
+        "target": 0,
+        "x": 210.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 7,
+        "tic": 136,
+        "kind": "damage",
+        "actor": 1,
+        "target": 2,
+        "x": -176.4962,
+        "y": 13.638,
+        "vx": -192.4875,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 15,
+        "splash": 0
+      }
+    ],
+    "slots": [
+      1,
+      0
+    ],
+    "tactics": [
+      {
+        "tic": 147,
+        "tactic": "等待",
+        "reason": "[P2] 旧线索 98%，预瞄距离 418，掩体 0%"
+      },
+      {
+        "tic": 331,
+        "tactic": "接近",
+        "reason": "寻找新的交战线索"
+      }
+    ],
+    "v2": true,
+    "injury": {
+      "tic": 137,
+      "hp": 75,
+      "weapon": 2
+    },
+    "hidden": {
+      "tic": 183,
+      "hp": 100,
+      "weapon": 3,
+      "retained": {
+        "id": "P2",
+        "name": "选手 P2",
+        "kind": "enemy",
+        "seen": 145,
+        "count": 1,
+        "danger": 0.414,
+        "origin": {
+          "match": "probe",
+          "player": "P1",
+          "tic": 103,
+          "life": 1
+        },
+        "sight": {
+          "match": "probe",
+          "player": "P1",
+          "tic": 145,
+          "life": 1
+        },
+        "exchange_ref": {
+          "match": "probe",
+          "player": "P1",
+          "tic": 137,
+          "life": 1,
+          "event": 0
+        },
+        "taken": 0,
+        "dealt": 25,
+        "losses": 0,
+        "wins": 0,
+        "recalled": null,
+        "confidence": 0.648,
+        "x": -207.53,
+        "y": 26.4,
+        "detail": "伤害交换 · 受 0 / 给 25 · 负 0 / 胜 0 · (-208, 26) · 轻伤 · 武器 2 · 朝向 80°"
+      },
+      "last": {
+        "tic": 145,
+        "seen": {
+          "x": -207.53,
+          "y": 26.4,
+          "yaw": 79.6,
+          "vx": -0.62,
+          "vy": 5.68,
+          "injury": "轻伤",
+          "weapon": 2,
+          "id": "P2",
+          "kind": "enemy",
+          "name": "选手 P2"
+        },
+        "hp": 75
+      }
+    },
+    "passed": true
+  }
+}

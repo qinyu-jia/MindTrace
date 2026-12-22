@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>灯塔的第二条命 · MindTrace</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#17263b;background:#fafbff;font:15px/1.7 system-ui,'Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;margin:auto;padding:52px 32px 60px}header,footer,.spread{display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap}
+header,small,footer,.foot{color:#526881;font-size:13px}header{padding-bottom:14px;border-bottom:1px solid #dbe3ef}header b{font-size:19px;color:#2456b2}
+h1{font-size:clamp(34px,5vw,54px);letter-spacing:-.04em;line-height:1.16;margin:40px 0 10px}h2{font-size:21px;margin:0}p{margin:8px 0 16px}
+a{color:#1958cb;text-decoration:none}a:hover{text-decoration:underline}
+.strip{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:26px 0 34px}.strip a{color:#425772;font-size:13px}.strip b{display:block;color:#1958cb;font-size:12px;margin-top:6px}
+img{display:block;width:100%;border-radius:10px}article{border:1px solid #dde5f2;background:white;padding:26px 28px;border-radius:20px;box-shadow:0 8px 30px #29477408}
+button{font:inherit;font-size:14px;color:#1b3c6e;background:#f2f6fd;border-radius:24px;border:none;padding:8px 16px;cursor:pointer}
+button[aria-pressed=true]{color:white;background:#245ed5}button:hover{box-shadow:inset 0 0 0 1px #245ed5}
+nav{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}.line{position:relative;height:8px;margin:10px 0 14px;background:#eef2fb;border-radius:8px}
+.line i{position:absolute;left:0;top:0;height:100%;background:#2367df;border-radius:8px}.line u{position:absolute;left:39.47%;top:-5px;height:18px;border-left:2px solid #704696}
+#result{font-size:26px;letter-spacing:-.03em;color:#194daf;font-weight:640}section{display:grid;grid-template-columns:3fr 2fr;gap:46px;margin:22px 0 10px}
+dl{margin:0}dt{float:left;color:#526881}dd{text-align:right;margin:0 0 5px}summary{cursor:pointer;color:#1c57be}.table{overflow:auto}
+table{width:100%;font-size:14px;text-align:left;border-collapse:collapse;white-space:nowrap}td,th{padding:8px 12px;border-bottom:1px solid #eef2fa}footer{margin-top:20px}
+@media(max-width:760px){main{padding:24px 16px}section{grid-template-columns:1fr;gap:14px}.strip{display:flex;overflow:auto}.strip a{flex:0 0 160px}article{padding:18px}button{padding:7px 12px}.spread{gap:5px}}
+</style>
+<main>
+<header><b>MindTrace</b><span>北环 · 第 20 场　/　灯塔　P1　/　V3 · 15　/　归因版本 2</span></header>
+<h1>灯塔的第二条命</h1>
+<p>第一条命里拿到的霰弹枪，重生时就没了。那次经历还会影响他拿另一把枪吗？</p>
+<div class="strip"><!--STILLS--></div>
+<article>
+<div class="spread"><h2>只撤销一次「变化」的更新</h2><a id="source" href="#">查看这段经历 ↗</a></div>
+<p class="foot">保留装备、记忆和提交过的动作。选择一个时间，查看从开局复算到第 1323 刻的结果。</p>
+<nav id="choices"></nav>
+<section aria-live="polite">
+<div>
+<div class="spread"><span id="result"></span><b id="diff"></b></div>
+<div class="line"><i id="point"></i><u></u></div>
+<small>蓝条为机枪评分，紫线为探索评分。局部放大至 8.17–8.21 分。</small>
+<p id="why"></p>
+</div>
+<dl id="values"></dl>
+</section>
+<details><summary>比较全部六次复算</summary>
+<div class="table"><table><thead><tr><th>撤销</th><th>机枪</th><th>探索</th><th>首选</th><th>侧移指令</th><th>转向指令</th></tr></thead><tbody id="rows"></tbody></table></div>
+</details>
+</article>
+<p class="foot">图像全部来自原赛第一视角。六组前 661 个采样的行动和身体指令均与归档相符。第 1323 刻以后，换路会改变后续观察，因此对照在这里结束。每项分数用未舍入值排序，表中保留六位小数。补给依据为自身状态净增，不能确认具体物品的唯一来源。</p>
+<footer><span>打开实录需要运行本机工作台。对照数据已内嵌。</span><a href="http://127.0.0.1:8765/?match=20261221-125903-2e1762&p=P1&tic=1323&tab=intent&option=0">回到原赛第 1323 刻 ↗</a></footer>
+</main>
+<script>
+const trials=/*TRIALS*/[], el=id=>document.getElementById(id), fixed=n=>n.toFixed(6);
+const data=trials.map(t=>{
+ const gun=t.ranking.find(o=>o.target?.startsWith('Chaingun@')),seek=t.ranking.find(o=>o.goal==='寻找交战机会');
+ return {...t,gun:gun.score,seek:seek.score,bonus:gun.terms['意图·改善'],lead:gun.score-seek.score,
+  label:t.remove?'T'+t.remove:'保留全部',choice:t.changed?'继续探索':'去拿机枪'};
+});
+function show(i){
+ const d=data[i];
+ [...el('choices').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ el('result').textContent=d.choice;
+ el('diff').textContent='机枪 '+(d.lead>=0?'领先 ':'落后 ')+fixed(Math.abs(d.lead))+' 分';
+ el('point').style.width=((d.gun-8.17)/.04*100)+'%';
+ document.querySelector('.line u').style.left=((d.seek-8.17)/.04*100)+'%';
+ el('source').href='http://127.0.0.1:8765/?match=20261221-125903-2e1762&p=P1&tab=mind&tic='+(d.remove||489)+'&episode='+(d.remove===537?2:0);
+ el('source').textContent=d.remove?'查看 T'+d.remove+' 的原始经历 ↗':'查看 T489 的原始经历 ↗';
+ el('why').textContent=d.changed?'选择和实际下达给身体的指令都变了。':'首选与原赛一致。'+(d.remove?'分差改变了，这一次还不足以让他换路。':'试试撤销第一条命的 T489，再对照 T113。');
+ el('values').innerHTML=[['T1289 变化欲望',(d.timeline.find(x=>x.tic===1289).drive*100).toFixed(4)+'%'],['机枪意图加分','+'+fixed(d.bonus)],['机枪总分',fixed(d.gun)],['探索总分',fixed(d.seek)],['侧移 / 转向指令',d.command[2]+' / '+fixed(d.command[3])]].map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('');
+}
+data.forEach((d,i)=>{
+ const b=document.createElement('button');b.textContent=d.label;b.onclick=()=>show(i);el('choices').appendChild(b);
+ const tr=el('rows').insertRow();for(const v of [d.label,fixed(d.gun),fixed(d.seek),d.choice,d.command[2],fixed(d.command[3])])tr.insertCell().textContent=v;
+});
+show(0);
+</script>
+</html>

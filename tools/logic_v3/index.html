@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MindTrace · 思维轨迹｜一次选择的来历</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 25L11 6L14 22L28 5L23 26' stroke='%234285f4' stroke-width='4' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+<style><!--STYLE--></style></head>
+<body id="top">
+<nav><div><a href="#top" class="brand">MindTrace</a><div class="links"><a href="#trace">追溯</a><a href="#mind">心智</a><a href="#desire">欲望</a><a href="#career">百局</a><a href="#questions">反例</a></div><a class="pill" href="#evidence">回放工作台 ↘</a></div></nav>
+<main>
+<header><canvas aria-hidden="true" id="dots"></canvas>
+<div class="word"><!--MARK--></div>
+<h1>让选择拥有来历。<br>让热爱也拥有来历。</h1>
+<p>在 ViZDoom 的四人自由对战中，<br class="small">追踪一段经历如何改变智能体的下一次选择。</p>
+<a class="primary" href="#trace">从一次改选开始　↓</a>
+</header>
+<svg id="ink" aria-hidden="true"><defs><linearGradient id="fade" x2="0" y2="1"><stop stop-color="#4285f4"/><stop offset=".6" stop-color="#8ebaff"/><stop offset="1" stop-color="#4285f4"/></linearGradient></defs><path/></svg>
+<section id="trace">
+<div class="eyebrow"><b>01</b> TRACE　/　追溯</div>
+<h2>霰弹枪丢了。<br>得到它的经历还在吗？</h2>
+<p class="lead">第 20 场，灯塔转向一把机枪。要解释这次转向，我们得回到他的上一条命。</p>
+<div class="scene">
+<div class="film"><img id="still" src="logic-v3/1323.jpg" alt="灯塔的第一视角"><div><span>●　灯塔　/　P1</span><span id="time">T1323</span></div><a id="openFrame" href="#evidence">在工作台核对这一刻 ↘</a></div>
+<div class="rail" aria-label="倒序查看灯塔的原赛画面">
+<button data-t="1323" aria-pressed="true"><i>1323</i><strong>转向机枪</strong><small>机枪领先探索 0.0112 分</small></button>
+<button data-t="1289"><i>1289</i><strong>发现机枪</strong><small>形成获取这把武器的意图</small></button>
+<button data-t="573"><i>0573</i><strong>第二条命</strong><small>第 537 刻阵亡，重生后失去霰弹枪</small></button>
+<button data-t="489" id="origin"><i>0489</i><strong>武器栏多了一把霰弹枪</strong><small>变化欲望　33.936 → 34.151</small></button>
+<button data-t="429"><i>0429</i><strong>决定去拿霰弹枪</strong><small>第一条命，投入从这里开始</small></button>
+</div></div>
+<div class="experiment">
+<div><div class="label">单次干预　/　T489</div><h3>只拿走这 0.215 点增长</h3>
+<p>保留武器、记忆和原赛感知，重新计算后续选择。前 661 个采样的首选和身体指令都没变。</p>
+<button class="primary" id="undo">撤销这一次增长　↗</button></div>
+<div class="verdict" aria-live="polite"><div class="label" id="trial"></div>
+<svg viewBox="0 0 400 114" aria-hidden="true"><path d="M6 57 C115 57 90 23 176 23"/><path d="M6 57 C115 57 90 91 176 91"/><circle cx="6" cy="57" r="5"/><text x="192" y="29">获取机枪</text><text x="192" y="97">继续探索</text><text x="394" y="29" text-anchor="end"></text><text x="394" y="97" text-anchor="end"></text></svg>
+<strong id="winner"></strong></div></div>
+<details><summary>还有哪次经历能让他改选？</summary>
+<p>每次只撤销一项「变化」增长或下降，重算至第 1323 刻。另一次能翻转选择的经历，发生在重生后再次获得霰弹枪的第 1285 刻。两次干预指向同一个决定。</p>
+<div class="choices" id="trials"></div></details>
+<p class="note">画面均来自原赛。分支止于首次分歧，没有模拟另一条路的胜负。第 489 刻的获得依据来自自身装备净增，无法确认具体拾取物。</p>
+</section>
+<section id="mind">
+<div class="eyebrow"><b>02</b> MIND　/　心智</div>
+<h2>一刻之内，如何选择？<br>一刻之后，留下什么？</h2>
+<p class="lead">每秒约 17.5 次决策。角色只能使用自己知道的事。观察者可以看到全场，却不能替他认出背后开枪的人。</p>
+<div class="network">
+<div class="netrow" id="nodes"></div>
+<div class="return"><span>下一刻的感知带回行动结果，欲望再影响新的意图</span></div>
+<div id="explain" aria-live="polite"></div>
+</div>
+<details><summary>性格、需求、欲望和意图，如何区分？</summary>
+<p>性格决定追求的方式。创建角色只调胆量、执念、警觉、交战距离和耐心。执念影响具体意图的持续时间。身体需求描述当下缺口，例如弹药不足。</p><p>欲望记录长期看重的事。杀戮、求生、交战和变化可以同时很强，也可以同时很弱。意图把这些偏好落实到具体情境，比如拿眼前这把机枪。零欲望仍有基础行动能力。</p></details>
+<div id="evidence"><div class="label">REPLAY　/　北环 · 转运枢纽　/　45 秒</div>
+<div class="between"><h3>亲手查一次原始记录</h3><button id="expand">放大工作台 ⤢</button></div>
+<div class="choices" id="marks"><button data-at="429">429　出发</button><button data-at="489">489　欲望增长</button><button data-at="573">573　重生</button><button data-at="1289">1289　意图</button><button data-at="1323">1323　改选前的评分</button></div>
+<p class="note">可暂停、逐帧、切换四人视角。点「心智」查看经历，点「选择」核对候选。静态展览只带第 20 场，跨场证据保留在完整研究档案中。</p>
+</div>
+<div id="desk"><div id="status">正在准备第 20 场…</div><button id="close">收起 ×</button><iframe id="recording" title="原生工作台 · 第20场" allowfullscreen></iframe></div>
+</section>
+<section id="desire">
+<div class="eyebrow"><b>03</b> DESIRE　/　欲望</div>
+<h2>屡战屡败，<br>还会热爱战斗吗？</h2>
+<p class="lead">同一个回声，两次坐在 P4，两次都没能亲手杀死对手。杀戮欲望都下降了，交战欲望却朝不同方向变化。</p>
+<div class="pair">
+<article><div class="label">回声　/　第 31 场</div><h3>0 杀　4 死</h3><div>杀戮　−0.740</div><strong>交战　−0.295 ↓</strong><p>第四次阵亡前的交锋持续投入 66 刻，实发 1 次，分摊失血 42.50 HP。</p></article>
+<article><div class="label">回声　/　第 83 场</div><h3>0 杀　4 死</h3><div>杀戮　−1.321</div><strong>交战　+0.392 ↑</strong><p>第四次阵亡前的交锋持续投入 188 刻，实发 9 次，分摊失血 29.17 HP。</p></article></div>
+<p class="note">变化量为整场净值，末次交锋只解释其中一段。两组 V3 共 800 人场，零击杀且阵亡的 35 人场里有 28 次交战上升，其他 765 人场也有 672 次上升。交战整体偏涨，实发次数受射速影响。</p>
+<div class="experiment"><div><div class="label">游隼　/　第 90 场　/　T1267</div><h3>已有的热爱，能抵消挫败吗？</h3><p>这一次他投入 82 刻，开火两次，分摊失血 18.33 HP，最终阵亡。固定这段经历，只改变评价前的交战欲望。</p></div>
+<div><output id="out" aria-live="polite"></output><input id="prior" aria-label="评价前的交战欲望" type="range" min="0" max="100" step=".0001">
+<div class="choices"><button id="birth">出生值 15</button><button id="actual">恢复当时的值</button></div></div></div>
+<details><summary>查看评价公式与假设</summary><p>这是单次公式复算，结果不传回比赛。D 为原欲望，内部按 0 到 1 取值。P 为回报与投入、意图参与共同产生的正项，F 为追求未实现的挫败，C 为并行行动分摊的同期失血比例。</p>
+<code>ΔD = 0.006 × [P − (F + C)(1 − D)] × (1 − D)</code><p id="constants"></p><p>当前规则使已有偏好削弱负项，高位的下降也会变慢。精确的 100 不再变化。交战用实际耗弹的开火次数估计，不能证明角色感到快乐。</p></details>
+</section>
+<section id="career">
+<div class="eyebrow"><b>04</b> BECOMING　/　生涯</div>
+<h2>一百场后，他们变成了谁？</h2>
+<p class="lead">同一张地图，四人轮换席位。每场 45 秒，按身份延续经历。每组使用相同的种子序列，实际遭遇可以不同。</p>
+<div class="between"><div id="groups" class="choices"></div><div class="choices"><button id="zoom" aria-pressed="false">放大纵轴</button></div></div>
+<div id="legend"></div><div id="plots"></div>
+<div class="between"><b id="roundLabel"></b><input type="range" min="1" max="100" value="100" id="round" aria-label="选择比赛场次"></div>
+<table id="results"></table><p id="groupnote" class="note"></p>
+</section>
+<section id="questions">
+<div class="eyebrow"><b>05</b> QUESTIONS　/　反例</div>
+<h2>追溯一个选择，有时会<br>一路追到我们自己。</h2>
+<div class="find"><strong>96%</strong><div><h3>他们真的热爱变化吗？</h3><p>两组 V3 百局里，约 96% 的「变化」净增来自新增武器槽。重生后再次拿到本场已有过的武器，就占全部净增的 47.60% 和 45.42%。我们想衡量保留选择的意愿，结果可能主要测到了装备重置。</p></div></div>
+<div class="find"><strong>44<span> / 1565</span></strong><div><h3>如果他能看见观察者知道的事呢？</h3><p>对 1,565 段可核查的未完成追杀，只把私人贡献下界换成观察者记录的实扣量，44 段的评价会变号。这些额外信息只用于审计。</p></div></div>
+<div class="find"><strong>2.144<span> → 2.144</span></strong><div><h3>证据不足，允许没有答案。</h3><p>修订组第 10 场第 1159 刻，游隼追求了 166 刻，只能确认对余烬造成 25 HP 伤害。评价的可能范围从 −0.079 到 +0.287。系统保留这段经历，暂缓更新杀戮欲望。</p></div></div>
+<details><summary>实验范围、工程验证与相关工作</summary>
+<p>平台以 ViZDoom 为环境，采用效用评分与有限记忆，结合主观感知、跨局身份及可复算的决策记录。设计讨论参考了 EMA 评价模型、TESSERA 人格发展框架与游戏回放调试。四维欲望的定义和数值规则属于本项目的实验假设。</p>
+<p>原 V2 百局只读。新增修复后 V2、V3 初值 15 与初值 0 各 100 场，V3 百局用归因 2。随后处理迟到火箭、对象混淆和评价变号等问题，归因 3 两组各复验 10 场，长期效果仍待检验。</p>
+<p>新增 320 场，在录制环境逐帧复算 1,008,640 个个人采样，检查 56,681,007 次引用，未发现悬空引用。只观察了四种性格和一张地图，不能据此断定普遍的人格发展规律。</p></details>
+</section>
+<footer><div class="brand">MindTrace</div><p>想知道这些规则是怎么长出来的？</p><a href="mindtrace-final.html">设计手记 ↗</a>　<a href="ideas.html">原始手记 ↗</a>　<a href="#top">回到开头 ↑</a></footer>
+</main>
+<!--ARCHIVE--><script>const data=<!--DATA-->;</script><script><!--APP--></script></body></html>

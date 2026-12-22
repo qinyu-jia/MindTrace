@@ -1,0 +1,4307 @@
+{
+  "dodge": {
+    "spawns": [
+      [
+        -380,
+        0,
+        0
+      ],
+      [
+        300,
+        0,
+        180
+      ],
+      [
+        380,
+        240,
+        180
+      ]
+    ],
+    "slots": [
+      2,
+      1,
+      0
+    ],
+    "dodge": [
+      {
+        "tic": 233,
+        "position": [
+          300.0,
+          0.0
+        ],
+        "command": [
+          1,
+          0,
+          45,
+          -0.0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "paths": [
+          {
+            "name": "原路线",
+            "rocket": "R100",
+            "eta": 22.612,
+            "direction": null,
+            "clearance": 0.0,
+            "open": true,
+            "losesSight": false,
+            "score": 0.0,
+            "chosen": false
+          },
+          {
+            "name": "左",
+            "rocket": "R100",
+            "eta": 22.612,
+            "direction": 270.0,
+            "clearance": 96.0,
+            "open": true,
+            "losesSight": true,
+            "score": 44,
+            "chosen": false
+          },
+          {
+            "name": "右",
+            "rocket": "R100",
+            "eta": 22.612,
+            "direction": 90.0,
+            "clearance": 96.0,
+            "open": true,
+            "losesSight": false,
+            "score": 68,
+            "chosen": true
+          }
+        ],
+        "trigger": {
+          "requested": true,
+          "command": true,
+          "reason": "已生成攻击指令",
+          "error": 0.0,
+          "tolerance": 2.3,
+          "distance": 689.48,
+          "ammo": 49,
+          "preferred": 2,
+          "switching": false,
+          "gates": [
+            {
+              "label": "请求开火",
+              "ok": true
+            },
+            {
+              "label": "无需换枪",
+              "ok": true
+            },
+            {
+              "label": "有瞄准点",
+              "ok": true
+            },
+            {
+              "label": "进入瞄准容差",
+              "ok": true
+            },
+            {
+              "label": "有可用弹药或徒手",
+              "ok": true
+            },
+            {
+              "label": "避开火箭近距风险",
+              "ok": true
+            }
+          ]
+        }
+      },
+      {
+        "tic": 235,
+        "position": [
+          300.0,
+          4.087
+        ],
+        "command": [
+          1,
+          0,
+          45,
+          -0.09839725695972901,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "paths": [
+          {
+            "name": "原路线",
+            "rocket": "R100",
+            "eta": 20.612,
+            "direction": null,
+            "clearance": 4.087,
+            "open": true,
+            "losesSight": false,
+            "score": 4.087,
+            "chosen": false
+          },
+          {
+            "name": "左",
+            "rocket": "R100",
+            "eta": 20.612,
+            "direction": 270.0,
+            "clearance": 91.913,
+            "open": true,
+            "losesSight": true,
+            "score": 44,
+            "chosen": false
+          },
+          {
+            "name": "右",
+            "rocket": "R100",
+            "eta": 20.612,
+            "direction": 90.0,
+            "clearance": 100.087,
+            "open": true,
+            "losesSight": false,
+            "score": 68,
+            "chosen": true
+          }
+        ],
+        "trigger": {
+          "requested": true,
+          "command": true,
+          "reason": "已生成攻击指令",
+          "error": 0.3393008860680311,
+          "tolerance": 2.3,
+          "distance": 690.1521014740157,
+          "ammo": 48,
+          "preferred": 2,
+          "switching": false,
+          "gates": [
+            {
+              "label": "请求开火",
+              "ok": true
+            },
+            {
+              "label": "无需换枪",
+              "ok": true
+            },
+            {
+              "label": "有瞄准点",
+              "ok": true
+            },
+            {
+              "label": "进入瞄准容差",
+              "ok": true
+            },
+            {
+              "label": "有可用弹药或徒手",
+              "ok": true
+            },
+            {
+              "label": "避开火箭近距风险",
+              "ok": true
+            }
+          ]
+        }
+      },
+      {
+        "tic": 237,
+        "position": [
+          299.992,
+          12.805
+        ],
+        "command": [
+          1,
+          0,
+          43,
+          -0.25001532451930214,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "paths": [
+          {
+            "name": "原路线",
+            "rocket": "R100",
+            "eta": 18.6116,
+            "direction": null,
+            "clearance": 12.805000000000001,
+            "open": true,
+            "losesSight": false,
+            "score": 12.805000000000001,
+            "chosen": false
+          },
+          {
+            "name": "左",
+            "rocket": "R100",
+            "eta": 18.6116,
+            "direction": 270.2,
+            "clearance": 83.19441513514786,
+            "open": true,
+            "losesSight": true,
+            "score": 44,
+            "chosen": false
+          },
+          {
+            "name": "右",
+            "rocket": "R100",
+            "eta": 18.6116,
+            "direction": 90.19999999999999,
+            "clearance": 108.80441513514788,
+            "open": true,
+            "losesSight": false,
+            "score": 68,
+            "chosen": true
+          }
+        ],
+        "trigger": {
+          "requested": true,
+          "command": true,
+          "reason": "已生成攻击指令",
+          "error": 0.8621218086872489,
+          "tolerance": 2.3,
+          "distance": 690.8006898874668,
+          "ammo": 48,
+          "preferred": 2,
+          "switching": false,
+          "gates": [
+            {
+              "label": "请求开火",
+              "ok": true
+            },
+            {
+              "label": "无需换枪",
+              "ok": true
+            },
+            {
+              "label": "有瞄准点",
+              "ok": true
+            },
+            {
+              "label": "进入瞄准容差",
+              "ok": true
+            },
+            {
+              "label": "有可用弹药或徒手",
+              "ok": true
+            },
+            {
+              "label": "避开火箭近距风险",
+              "ok": true
+            }
+          ]
+        }
+      },
+      {
+        "tic": 239,
+        "position": [
+          299.945,
+          25.144
+        ],
+        "command": [
+          1,
+          0,
+          34,
+          -0.4012800936256565,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "paths": [
+          {
+            "name": "原路线",
+            "rocket": "R100",
+            "eta": 16.60925,
+            "direction": null,
+            "clearance": 25.144,
+            "open": true,
+            "losesSight": false,
+            "score": 25.144,
+            "chosen": false
+          },
+          {
+            "name": "左",
+            "rocket": "R100",
+            "eta": 16.60925,
+            "direction": 270.7,
+            "clearance": 70.84883548740339,
+            "open": true,
+            "losesSight": true,
+            "score": 44,
+            "chosen": false
+          },
+          {
+            "name": "右",
+            "rocket": "R100",
+            "eta": 16.60925,
+            "direction": 90.69999999999999,
+            "clearance": 121.13683548740342,
+            "open": true,
+            "losesSight": false,
+            "score": 68,
+            "chosen": true
+          }
+        ],
+        "trigger": {
+          "requested": true,
+          "command": true,
+          "reason": "已生成攻击指令",
+          "error": 1.3837244607781258,
+          "tolerance": 2.3,
+          "distance": 691.5322670425438,
+          "ammo": 48,
+          "preferred": 2,
+          "switching": false,
+          "gates": [
+            {
+              "label": "请求开火",
+              "ok": true
+            },
+            {
+              "label": "无需换枪",
+              "ok": true
+            },
+            {
+              "label": "有瞄准点",
+              "ok": true
+            },
+            {
+              "label": "进入瞄准容差",
+              "ok": true
+            },
+            {
+              "label": "有可用弹药或徒手",
+              "ok": true
+            },
+            {
+              "label": "避开火箭近距风险",
+              "ok": true
+            }
+          ]
+        }
+      },
+      {
+        "tic": 241,
+        "position": [
+          299.825,
+          39.583
+        ],
+        "command": [
+          1,
+          1,
+          29,
+          -0.5095272008202483,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "paths": [
+          {
+            "name": "原路线",
+            "rocket": "R100",
+            "eta": 14.603250000000001,
+            "direction": null,
+            "clearance": 39.583,
+            "open": true,
+            "losesSight": false,
+            "score": 39.583,
+            "chosen": false
+          },
+          {
+            "name": "左",
+            "rocket": "R100",
+            "eta": 14.603250000000001,
+            "direction": 271.52,
+            "clearance": 48.00566902813931,
+            "open": true,
+            "losesSight": true,
+            "score": 24.00566902813931,
+            "chosen": false
+          },
+          {
+            "name": "右",
+            "rocket": "R100",
+            "eta": 14.603250000000001,
+            "direction": 91.52000000000001,
+            "clearance": 127.1716690281393,
+            "open": true,
+            "losesSight": false,
+            "score": 68,
+            "chosen": true
+          }
+        ],
+        "trigger": {
+          "requested": true,
+          "command": true,
+          "reason": "已生成攻击指令",
+          "error": 1.7569903476560285,
+          "tolerance": 2.3,
+          "distance": 692.4572690888587,
+          "ammo": 48,
+          "preferred": 2,
+          "switching": false,
+          "gates": [
+            {
+              "label": "请求开火",
+              "ok": true
+            },
+            {
+              "label": "无需换枪",
+              "ok": true
+            },
+            {
+              "label": "有瞄准点",
+              "ok": true
+            },
+            {
+              "label": "进入瞄准容差",
+              "ok": true
+            },
+            {
+              "label": "有可用弹药或徒手",
+              "ok": true
+            },
+            {
+              "label": "避开火箭近距风险",
+              "ok": true
+            }
+          ]
+        }
+      }
+    ],
+    "pain": [],
+    "bystander": [
+      {
+        "type": "sound",
+        "tic": 217,
+        "name": "枪声",
+        "yaw": 270.0,
+        "amount": 0,
+        "source": null,
+        "strength": "中"
+      },
+      {
+        "type": "sound",
+        "tic": 231,
+        "name": "枪声",
+        "yaw": 270.0,
+        "amount": 0,
+        "source": null,
+        "strength": "中"
+      },
+      {
+        "type": "sound",
+        "tic": 245,
+        "name": "枪声",
+        "yaw": 225.0,
+        "amount": 0,
+        "source": null,
+        "strength": "中"
+      },
+      {
+        "type": "sound",
+        "tic": 259,
+        "name": "枪声",
+        "yaw": 225.0,
+        "amount": 0,
+        "source": null,
+        "strength": "中"
+      },
+      {
+        "type": "sound",
+        "tic": 266,
+        "name": "爆炸声",
+        "yaw": 315.0,
+        "amount": 0,
+        "source": null,
+        "strength": "中"
+      },
+      {
+        "type": "sound",
+        "tic": 273,
+        "name": "枪声",
+        "yaw": 225.0,
+        "amount": 0,
+        "source": null,
+        "strength": "中"
+      },
+      {
+        "type": "sound",
+        "tic": 287,
+        "name": "枪声",
+        "yaw": 225.0,
+        "amount": 0,
+        "source": null,
+        "strength": "中"
+      }
+    ],
+    "events": [
+      {
+        "seq": 5,
+        "tic": 215,
+        "kind": "fire",
+        "actor": 3,
+        "target": 0,
+        "x": -379.8552,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 6,
+        "tic": 217,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": 300.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 7,
+        "tic": 221,
+        "kind": "damage",
+        "actor": 2,
+        "target": 3,
+        "x": -363.875,
+        "y": 0.0,
+        "vx": -379.8552,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 10,
+        "splash": 0
+      },
+      {
+        "seq": 8,
+        "tic": 231,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": 300.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 9,
+        "tic": 245,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": 299.5095,
+        "y": 55.0316,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 10,
+        "tic": 259,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": 299.4359,
+        "y": 74.1072,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 11,
+        "tic": 266,
+        "kind": "explosion",
+        "actor": 3,
+        "target": 0,
+        "x": 494.4287,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 12,
+        "tic": 273,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": 299.465,
+        "y": 74.155,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 13,
+        "tic": 277,
+        "kind": "damage",
+        "actor": 2,
+        "target": 3,
+        "x": -376.6546,
+        "y": 3.3727,
+        "vx": -392.6187,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 15,
+        "splash": 0
+      },
+      {
+        "seq": 14,
+        "tic": 287,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": 299.465,
+        "y": 74.155,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 15,
+        "tic": 291,
+        "kind": "damage",
+        "actor": 2,
+        "target": 3,
+        "x": -391.4929,
+        "y": -4.6215,
+        "vx": -407.4933,
+        "vy": -1.5807,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 15,
+        "splash": 0
+      }
+    ],
+    "impact": {
+      "tic": 267,
+      "position": [
+        299.465,
+        74.155
+      ],
+      "hp": 100,
+      "wall_blocks_listener": true,
+      "shooter_visible": true
+    },
+    "return_fire": [
+      245,
+      259
+    ],
+    "passed": true
+  },
+  "splash": {
+    "spawns": [
+      [
+        -380,
+        0,
+        0
+      ],
+      [
+        380,
+        0,
+        180
+      ],
+      [
+        380,
+        240,
+        180
+      ]
+    ],
+    "slots": [
+      2,
+      1,
+      0
+    ],
+    "dodge": [
+      {
+        "tic": 237,
+        "position": [
+          380.0,
+          0.0
+        ],
+        "command": [
+          1,
+          0,
+          45,
+          -0.0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "paths": [
+          {
+            "name": "原路线",
+            "rocket": "R99",
+            "eta": 22.612,
+            "direction": null,
+            "clearance": 0.0,
+            "open": true,
+            "losesSight": false,
+            "score": 0.0,
+            "chosen": false
+          },
+          {
+            "name": "左",
+            "rocket": "R99",
+            "eta": 22.612,
+            "direction": 270.0,
+            "clearance": 96.0,
+            "open": true,
+            "losesSight": true,
+            "score": 44,
+            "chosen": false
+          },
+          {
+            "name": "右",
+            "rocket": "R99",
+            "eta": 22.612,
+            "direction": 90.0,
+            "clearance": 96.0,
+            "open": true,
+            "losesSight": false,
+            "score": 68,
+            "chosen": true
+          }
+        ],
+        "trigger": {
+          "requested": true,
+          "command": true,
+          "reason": "已生成攻击指令",
+          "error": 0.0,
+          "tolerance": 2.3,
+          "distance": 770.69,
+          "ammo": 48,
+          "preferred": 2,
+          "switching": false,
+          "gates": [
+            {
+              "label": "请求开火",
+              "ok": true
+            },
+            {
+              "label": "无需换枪",
+              "ok": true
+            },
+            {
+              "label": "有瞄准点",
+              "ok": true
+            },
+            {
+              "label": "进入瞄准容差",
+              "ok": true
+            },
+            {
+              "label": "有可用弹药或徒手",
+              "ok": true
+            },
+            {
+              "label": "避开火箭近距风险",
+              "ok": true
+            }
+          ]
+        }
+      },
+      {
+        "tic": 239,
+        "position": [
+          380.0,
+          4.087
+        ],
+        "command": [
+          1,
+          0,
+          45,
+          -0.08806302557027748,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "paths": [
+          {
+            "name": "原路线",
+            "rocket": "R99",
+            "eta": 20.612,
+            "direction": null,
+            "clearance": 4.087,
+            "open": true,
+            "losesSight": false,
+            "score": 4.087,
+            "chosen": false
+          },
+          {
+            "name": "左",
+            "rocket": "R99",
+            "eta": 20.612,
+            "direction": 270.0,
+            "clearance": 91.913,
+            "open": true,
+            "losesSight": true,
+            "score": 44,
+            "chosen": false
+          },
+          {
+            "name": "右",
+            "rocket": "R99",
+            "eta": 20.612,
+            "direction": 90.0,
+            "clearance": 100.087,
+            "open": true,
+            "losesSight": false,
+            "score": 68,
+            "chosen": true
+          }
+        ],
+        "trigger": {
+          "requested": true,
+          "command": true,
+          "reason": "已生成攻击指令",
+          "error": 0.30366560541474996,
+          "tolerance": 2.3,
+          "distance": 771.140830503093,
+          "ammo": 48,
+          "preferred": 2,
+          "switching": false,
+          "gates": [
+            {
+              "label": "请求开火",
+              "ok": true
+            },
+            {
+              "label": "无需换枪",
+              "ok": true
+            },
+            {
+              "label": "有瞄准点",
+              "ok": true
+            },
+            {
+              "label": "进入瞄准容差",
+              "ok": true
+            },
+            {
+              "label": "有可用弹药或徒手",
+              "ok": true
+            },
+            {
+              "label": "避开火箭近距风险",
+              "ok": true
+            }
+          ]
+        }
+      },
+      {
+        "tic": 241,
+        "position": [
+          379.992,
+          12.805
+        ],
+        "command": [
+          1,
+          0,
+          43,
+          -0.2206585015517376,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "paths": [
+          {
+            "name": "原路线",
+            "rocket": "R99",
+            "eta": 18.6116,
+            "direction": null,
+            "clearance": 12.805000000000001,
+            "open": true,
+            "losesSight": false,
+            "score": 12.805000000000001,
+            "chosen": false
+          },
+          {
+            "name": "左",
+            "rocket": "R99",
+            "eta": 18.6116,
+            "direction": 270.19,
+            "clearance": 83.1944721594187,
+            "open": true,
+            "losesSight": true,
+            "score": 44,
+            "chosen": false
+          },
+          {
+            "name": "右",
+            "rocket": "R99",
+            "eta": 18.6116,
+            "direction": 90.19,
+            "clearance": 108.80447215941872,
+            "open": true,
+            "losesSight": false,
+            "score": 68,
+            "chosen": true
+          }
+        ],
+        "trigger": {
+          "requested": true,
+          "command": true,
+          "reason": "已生成攻击指令",
+          "error": 0.7608913846611642,
+          "tolerance": 2.3,
+          "distance": 771.5982595165699,
+          "ammo": 48,
+          "preferred": 2,
+          "switching": false,
+          "gates": [
+            {
+              "label": "请求开火",
+              "ok": true
+            },
+            {
+              "label": "无需换枪",
+              "ok": true
+            },
+            {
+              "label": "有瞄准点",
+              "ok": true
+            },
+            {
+              "label": "进入瞄准容差",
+              "ok": true
+            },
+            {
+              "label": "有可用弹药或徒手",
+              "ok": true
+            },
+            {
+              "label": "避开火箭近距风险",
+              "ok": true
+            }
+          ]
+        }
+      },
+      {
+        "tic": 243,
+        "position": [
+          379.949,
+          25.144
+        ],
+        "command": [
+          1,
+          0,
+          34,
+          -0.3555595498920135,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "paths": [
+          {
+            "name": "原路线",
+            "rocket": "R99",
+            "eta": 16.609450000000002,
+            "direction": null,
+            "clearance": 25.144,
+            "open": true,
+            "losesSight": false,
+            "score": 25.144,
+            "chosen": false
+          },
+          {
+            "name": "左",
+            "rocket": "R99",
+            "eta": 16.609450000000002,
+            "direction": 270.64,
+            "clearance": 70.8500110401043,
+            "open": true,
+            "losesSight": true,
+            "score": 44,
+            "chosen": false
+          },
+          {
+            "name": "右",
+            "rocket": "R99",
+            "eta": 16.609450000000002,
+            "direction": 90.63999999999999,
+            "clearance": 121.13801104010429,
+            "open": true,
+            "losesSight": false,
+            "score": 68,
+            "chosen": true
+          }
+        ],
+        "trigger": {
+          "requested": true,
+          "command": true,
+          "reason": "已生成攻击指令",
+          "error": 1.2260674134207363,
+          "tolerance": 2.3,
+          "distance": 772.158493922718,
+          "ammo": 48,
+          "preferred": 2,
+          "switching": false,
+          "gates": [
+            {
+              "label": "请求开火",
+              "ok": true
+            },
+            {
+              "label": "无需换枪",
+              "ok": true
+            },
+            {
+              "label": "有瞄准点",
+              "ok": true
+            },
+            {
+              "label": "进入瞄准容差",
+              "ok": true
+            },
+            {
+              "label": "有可用弹药或徒手",
+              "ok": true
+            },
+            {
+              "label": "避开火箭近距风险",
+              "ok": true
+            }
+          ]
+        }
+      },
+      {
+        "tic": 245,
+        "position": [
+          379.842,
+          39.583
+        ],
+        "command": [
+          1,
+          1,
+          29,
+          -0.45981942586889485,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "paths": [
+          {
+            "name": "原路线",
+            "rocket": "R99",
+            "eta": 14.604099999999999,
+            "direction": null,
+            "clearance": 39.583,
+            "open": true,
+            "losesSight": false,
+            "score": 39.583,
+            "chosen": false
+          },
+          {
+            "name": "左",
+            "rocket": "R99",
+            "eta": 14.604099999999999,
+            "direction": 271.35,
+            "clearance": 48.017278058880194,
+            "open": true,
+            "losesSight": true,
+            "score": 24.017278058880194,
+            "chosen": false
+          },
+          {
+            "name": "右",
+            "rocket": "R99",
+            "eta": 14.604099999999999,
+            "direction": 91.35,
+            "clearance": 127.18327805888018,
+            "open": true,
+            "losesSight": false,
+            "score": 68,
+            "chosen": true
+          }
+        ],
+        "trigger": {
+          "requested": true,
+          "command": true,
+          "reason": "已生成攻击指令",
+          "error": 1.5855842271341203,
+          "tolerance": 2.3,
+          "distance": 772.9062514645616,
+          "ammo": 48,
+          "preferred": 2,
+          "switching": false,
+          "gates": [
+            {
+              "label": "请求开火",
+              "ok": true
+            },
+            {
+              "label": "无需换枪",
+              "ok": true
+            },
+            {
+              "label": "有瞄准点",
+              "ok": true
+            },
+            {
+              "label": "进入瞄准容差",
+              "ok": true
+            },
+            {
+              "label": "有可用弹药或徒手",
+              "ok": true
+            },
+            {
+              "label": "避开火箭近距风险",
+              "ok": true
+            }
+          ]
+        }
+      }
+    ],
+    "pain": [
+      {
+        "type": "hurt",
+        "tic": 266,
+        "name": "受伤",
+        "yaw": 320.5,
+        "amount": 28,
+        "source": null,
+        "strength": ""
+      }
+    ],
+    "bystander": [
+      {
+        "type": "sound",
+        "tic": 217,
+        "name": "枪声",
+        "yaw": 270.0,
+        "amount": 0,
+        "source": null,
+        "strength": "中"
+      },
+      {
+        "type": "sound",
+        "tic": 231,
+        "name": "枪声",
+        "yaw": 270.0,
+        "amount": 0,
+        "source": null,
+        "strength": "中"
+      },
+      {
+        "type": "sound",
+        "tic": 245,
+        "name": "枪声",
+        "yaw": 270.0,
+        "amount": 0,
+        "source": null,
+        "strength": "中"
+      },
+      {
+        "type": "sound",
+        "tic": 259,
+        "name": "枪声",
+        "yaw": 270.0,
+        "amount": 0,
+        "source": null,
+        "strength": "中"
+      },
+      {
+        "type": "sound",
+        "tic": 266,
+        "name": "爆炸声",
+        "yaw": 315.0,
+        "amount": 0,
+        "source": null,
+        "strength": "中"
+      },
+      {
+        "type": "sound",
+        "tic": 273,
+        "name": "枪声",
+        "yaw": 270.0,
+        "amount": 0,
+        "source": null,
+        "strength": "中"
+      },
+      {
+        "type": "sound",
+        "tic": 287,
+        "name": "枪声",
+        "yaw": 270.0,
+        "amount": 0,
+        "source": null,
+        "strength": "中"
+      }
+    ],
+    "events": [
+      {
+        "seq": 5,
+        "tic": 215,
+        "kind": "fire",
+        "actor": 3,
+        "target": 0,
+        "x": -379.8552,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 6,
+        "tic": 217,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": 380.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 7,
+        "tic": 221,
+        "kind": "damage",
+        "actor": 2,
+        "target": 3,
+        "x": -363.875,
+        "y": 0.0,
+        "vx": -379.8552,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 10,
+        "splash": 0
+      },
+      {
+        "seq": 8,
+        "tic": 231,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": 380.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 9,
+        "tic": 245,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": 379.9486,
+        "y": 25.1439,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 10,
+        "tic": 259,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": 379.2243,
+        "y": 73.64,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 11,
+        "tic": 266,
+        "kind": "explosion",
+        "actor": 3,
+        "target": 0,
+        "x": 494.4287,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 12,
+        "tic": 266,
+        "kind": "damage",
+        "actor": 3,
+        "target": 2,
+        "x": 494.4287,
+        "y": 0.0,
+        "vx": 379.3149,
+        "vy": 74.1516,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 185.4822,
+        "origin_valid": 1,
+        "amount": 28,
+        "splash": 1
+      },
+      {
+        "seq": 13,
+        "tic": 273,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": 368.3399,
+        "y": 81.2065,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 14,
+        "tic": 277,
+        "kind": "damage",
+        "actor": 2,
+        "target": 3,
+        "x": -376.6124,
+        "y": 4.1037,
+        "vx": -392.6187,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 15,
+        "splash": 0
+      },
+      {
+        "seq": 15,
+        "tic": 287,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": 366.6025,
+        "y": 82.1494,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 16,
+        "tic": 291,
+        "kind": "damage",
+        "actor": 2,
+        "target": 3,
+        "x": -391.4689,
+        "y": -4.8689,
+        "vx": -407.4922,
+        "vy": -1.5923,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 15,
+        "splash": 0
+      }
+    ],
+    "impact": {
+      "tic": 267,
+      "position": [
+        373.477,
+        77.913
+      ],
+      "hp": 72,
+      "wall_blocks_listener": true,
+      "shooter_visible": true
+    },
+    "return_fire": [
+      245,
+      259
+    ],
+    "passed": true
+  },
+  "direct": {
+    "spawns": [
+      [
+        -380,
+        0,
+        0
+      ],
+      [
+        380,
+        0,
+        180
+      ],
+      [
+        380,
+        240,
+        180
+      ]
+    ],
+    "slots": [
+      2,
+      1,
+      0
+    ],
+    "dodge": [
+      {
+        "tic": 237,
+        "position": [
+          380.0,
+          0.0
+        ],
+        "command": [
+          1,
+          0,
+          45,
+          -0.0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "paths": [
+          {
+            "name": "原路线",
+            "rocket": "R98",
+            "eta": 22.493000000000002,
+            "direction": null,
+            "clearance": 0.0,
+            "open": true,
+            "losesSight": false,
+            "score": 0.0,
+            "chosen": false
+          },
+          {
+            "name": "左",
+            "rocket": "R98",
+            "eta": 22.493000000000002,
+            "direction": 270.0,
+            "clearance": 96.0,
+            "open": true,
+            "losesSight": true,
+            "score": 44,
+            "chosen": false
+          },
+          {
+            "name": "右",
+            "rocket": "R98",
+            "eta": 22.493000000000002,
+            "direction": 90.0,
+            "clearance": 96.0,
+            "open": true,
+            "losesSight": false,
+            "score": 68,
+            "chosen": true
+          }
+        ],
+        "trigger": {
+          "requested": true,
+          "command": true,
+          "reason": "已生成攻击指令",
+          "error": 0.0,
+          "tolerance": 2.3,
+          "distance": 759.86,
+          "ammo": 50,
+          "preferred": 2,
+          "switching": false,
+          "gates": [
+            {
+              "label": "请求开火",
+              "ok": true
+            },
+            {
+              "label": "无需换枪",
+              "ok": true
+            },
+            {
+              "label": "有瞄准点",
+              "ok": true
+            },
+            {
+              "label": "进入瞄准容差",
+              "ok": true
+            },
+            {
+              "label": "有可用弹药或徒手",
+              "ok": true
+            },
+            {
+              "label": "避开火箭近距风险",
+              "ok": true
+            }
+          ]
+        }
+      },
+      {
+        "tic": 239,
+        "position": [
+          380.0,
+          0.0
+        ],
+        "command": [
+          1,
+          0,
+          45,
+          -0.0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "paths": [
+          {
+            "name": "原路线",
+            "rocket": "R98",
+            "eta": 20.493000000000002,
+            "direction": null,
+            "clearance": 0.0,
+            "open": true,
+            "losesSight": false,
+            "score": 0.0,
+            "chosen": false
+          },
+          {
+            "name": "左",
+            "rocket": "R98",
+            "eta": 20.493000000000002,
+            "direction": 270.0,
+            "clearance": 96.0,
+            "open": true,
+            "losesSight": true,
+            "score": 44,
+            "chosen": false
+          },
+          {
+            "name": "右",
+            "rocket": "R98",
+            "eta": 20.493000000000002,
+            "direction": 90.0,
+            "clearance": 96.0,
+            "open": true,
+            "losesSight": false,
+            "score": 68,
+            "chosen": true
+          }
+        ],
+        "trigger": {
+          "requested": true,
+          "command": true,
+          "reason": "已生成攻击指令",
+          "error": 0.0,
+          "tolerance": 2.3,
+          "distance": 759.86,
+          "ammo": 50,
+          "preferred": 2,
+          "switching": false,
+          "gates": [
+            {
+              "label": "请求开火",
+              "ok": true
+            },
+            {
+              "label": "无需换枪",
+              "ok": true
+            },
+            {
+              "label": "有瞄准点",
+              "ok": true
+            },
+            {
+              "label": "进入瞄准容差",
+              "ok": true
+            },
+            {
+              "label": "有可用弹药或徒手",
+              "ok": true
+            },
+            {
+              "label": "避开火箭近距风险",
+              "ok": true
+            }
+          ]
+        }
+      },
+      {
+        "tic": 241,
+        "position": [
+          380.0,
+          0.0
+        ],
+        "command": [
+          1,
+          0,
+          45,
+          -0.0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "paths": [
+          {
+            "name": "原路线",
+            "rocket": "R98",
+            "eta": 18.493000000000002,
+            "direction": null,
+            "clearance": 0.0,
+            "open": true,
+            "losesSight": false,
+            "score": 0.0,
+            "chosen": false
+          },
+          {
+            "name": "左",
+            "rocket": "R98",
+            "eta": 18.493000000000002,
+            "direction": 270.0,
+            "clearance": 96.0,
+            "open": true,
+            "losesSight": true,
+            "score": 44,
+            "chosen": false
+          },
+          {
+            "name": "右",
+            "rocket": "R98",
+            "eta": 18.493000000000002,
+            "direction": 90.0,
+            "clearance": 96.0,
+            "open": true,
+            "losesSight": false,
+            "score": 68,
+            "chosen": true
+          }
+        ],
+        "trigger": {
+          "requested": true,
+          "command": true,
+          "reason": "已生成攻击指令",
+          "error": 0.0,
+          "tolerance": 2.3,
+          "distance": 759.86,
+          "ammo": 50,
+          "preferred": 2,
+          "switching": false,
+          "gates": [
+            {
+              "label": "请求开火",
+              "ok": true
+            },
+            {
+              "label": "无需换枪",
+              "ok": true
+            },
+            {
+              "label": "有瞄准点",
+              "ok": true
+            },
+            {
+              "label": "进入瞄准容差",
+              "ok": true
+            },
+            {
+              "label": "有可用弹药或徒手",
+              "ok": true
+            },
+            {
+              "label": "避开火箭近距风险",
+              "ok": true
+            }
+          ]
+        }
+      },
+      {
+        "tic": 243,
+        "position": [
+          380.0,
+          0.0
+        ],
+        "command": [
+          1,
+          0,
+          45,
+          -0.0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "paths": [
+          {
+            "name": "原路线",
+            "rocket": "R98",
+            "eta": 16.493000000000002,
+            "direction": null,
+            "clearance": 0.0,
+            "open": true,
+            "losesSight": false,
+            "score": 0.0,
+            "chosen": false
+          },
+          {
+            "name": "左",
+            "rocket": "R98",
+            "eta": 16.493000000000002,
+            "direction": 270.0,
+            "clearance": 96.0,
+            "open": true,
+            "losesSight": true,
+            "score": 44,
+            "chosen": false
+          },
+          {
+            "name": "右",
+            "rocket": "R98",
+            "eta": 16.493000000000002,
+            "direction": 90.0,
+            "clearance": 96.0,
+            "open": true,
+            "losesSight": false,
+            "score": 68,
+            "chosen": true
+          }
+        ],
+        "trigger": {
+          "requested": true,
+          "command": true,
+          "reason": "已生成攻击指令",
+          "error": 0.0,
+          "tolerance": 2.3,
+          "distance": 759.86,
+          "ammo": 50,
+          "preferred": 2,
+          "switching": false,
+          "gates": [
+            {
+              "label": "请求开火",
+              "ok": true
+            },
+            {
+              "label": "无需换枪",
+              "ok": true
+            },
+            {
+              "label": "有瞄准点",
+              "ok": true
+            },
+            {
+              "label": "进入瞄准容差",
+              "ok": true
+            },
+            {
+              "label": "有可用弹药或徒手",
+              "ok": true
+            },
+            {
+              "label": "避开火箭近距风险",
+              "ok": true
+            }
+          ]
+        }
+      },
+      {
+        "tic": 245,
+        "position": [
+          380.0,
+          0.0
+        ],
+        "command": [
+          1,
+          0,
+          45,
+          -0.0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "paths": [
+          {
+            "name": "原路线",
+            "rocket": "R98",
+            "eta": 14.493000000000002,
+            "direction": null,
+            "clearance": 0.0,
+            "open": true,
+            "losesSight": false,
+            "score": 0.0,
+            "chosen": false
+          },
+          {
+            "name": "左",
+            "rocket": "R98",
+            "eta": 14.493000000000002,
+            "direction": 270.0,
+            "clearance": 86.95800000000001,
+            "open": true,
+            "losesSight": true,
+            "score": 44,
+            "chosen": false
+          },
+          {
+            "name": "右",
+            "rocket": "R98",
+            "eta": 14.493000000000002,
+            "direction": 90.0,
+            "clearance": 86.95800000000001,
+            "open": true,
+            "losesSight": false,
+            "score": 68,
+            "chosen": true
+          }
+        ],
+        "trigger": {
+          "requested": true,
+          "command": true,
+          "reason": "已生成攻击指令",
+          "error": 0.0,
+          "tolerance": 2.3,
+          "distance": 759.86,
+          "ammo": 50,
+          "preferred": 2,
+          "switching": false,
+          "gates": [
+            {
+              "label": "请求开火",
+              "ok": true
+            },
+            {
+              "label": "无需换枪",
+              "ok": true
+            },
+            {
+              "label": "有瞄准点",
+              "ok": true
+            },
+            {
+              "label": "进入瞄准容差",
+              "ok": true
+            },
+            {
+              "label": "有可用弹药或徒手",
+              "ok": true
+            },
+            {
+              "label": "避开火箭近距风险",
+              "ok": true
+            }
+          ]
+        }
+      },
+      {
+        "tic": 247,
+        "position": [
+          380.0,
+          0.0
+        ],
+        "command": [
+          1,
+          0,
+          45,
+          -0.0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "paths": [
+          {
+            "name": "原路线",
+            "rocket": "R98",
+            "eta": 12.493000000000002,
+            "direction": null,
+            "clearance": 0.0,
+            "open": true,
+            "losesSight": false,
+            "score": 0.0,
+            "chosen": false
+          },
+          {
+            "name": "左",
+            "rocket": "R98",
+            "eta": 12.493000000000002,
+            "direction": 270.0,
+            "clearance": 74.95800000000001,
+            "open": true,
+            "losesSight": true,
+            "score": 44,
+            "chosen": false
+          },
+          {
+            "name": "右",
+            "rocket": "R98",
+            "eta": 12.493000000000002,
+            "direction": 90.0,
+            "clearance": 74.95800000000001,
+            "open": true,
+            "losesSight": false,
+            "score": 68,
+            "chosen": true
+          }
+        ],
+        "trigger": {
+          "requested": true,
+          "command": true,
+          "reason": "已生成攻击指令",
+          "error": 0.0,
+          "tolerance": 2.3,
+          "distance": 759.86,
+          "ammo": 50,
+          "preferred": 2,
+          "switching": false,
+          "gates": [
+            {
+              "label": "请求开火",
+              "ok": true
+            },
+            {
+              "label": "无需换枪",
+              "ok": true
+            },
+            {
+              "label": "有瞄准点",
+              "ok": true
+            },
+            {
+              "label": "进入瞄准容差",
+              "ok": true
+            },
+            {
+              "label": "有可用弹药或徒手",
+              "ok": true
+            },
+            {
+              "label": "避开火箭近距风险",
+              "ok": true
+            }
+          ]
+        }
+      },
+      {
+        "tic": 249,
+        "position": [
+          380.0,
+          0.0
+        ],
+        "command": [
+          1,
+          0,
+          45,
+          -0.0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "paths": [
+          {
+            "name": "原路线",
+            "rocket": "R98",
+            "eta": 10.493000000000002,
+            "direction": null,
+            "clearance": 0.0,
+            "open": true,
+            "losesSight": false,
+            "score": 0.0,
+            "chosen": false
+          },
+          {
+            "name": "左",
+            "rocket": "R98",
+            "eta": 10.493000000000002,
+            "direction": 270.0,
+            "clearance": 62.95800000000001,
+            "open": true,
+            "losesSight": true,
+            "score": 38.95800000000001,
+            "chosen": false
+          },
+          {
+            "name": "右",
+            "rocket": "R98",
+            "eta": 10.493000000000002,
+            "direction": 90.0,
+            "clearance": 62.95800000000001,
+            "open": true,
+            "losesSight": false,
+            "score": 62.95800000000001,
+            "chosen": true
+          }
+        ],
+        "trigger": {
+          "requested": true,
+          "command": true,
+          "reason": "已生成攻击指令",
+          "error": 0.0,
+          "tolerance": 2.3,
+          "distance": 759.86,
+          "ammo": 50,
+          "preferred": 2,
+          "switching": false,
+          "gates": [
+            {
+              "label": "请求开火",
+              "ok": true
+            },
+            {
+              "label": "无需换枪",
+              "ok": true
+            },
+            {
+              "label": "有瞄准点",
+              "ok": true
+            },
+            {
+              "label": "进入瞄准容差",
+              "ok": true
+            },
+            {
+              "label": "有可用弹药或徒手",
+              "ok": true
+            },
+            {
+              "label": "避开火箭近距风险",
+              "ok": true
+            }
+          ]
+        }
+      },
+      {
+        "tic": 251,
+        "position": [
+          380.0,
+          0.0
+        ],
+        "command": [
+          0,
+          0,
+          -45,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "paths": [
+          {
+            "name": "原路线",
+            "rocket": "R98",
+            "eta": 8.493,
+            "direction": null,
+            "clearance": 0.0,
+            "open": true,
+            "losesSight": false,
+            "score": 0.0,
+            "chosen": false
+          },
+          {
+            "name": "左",
+            "rocket": "R98",
+            "eta": 8.493,
+            "direction": 270.0,
+            "clearance": 50.958,
+            "open": true,
+            "losesSight": false,
+            "score": 50.958,
+            "chosen": true
+          },
+          {
+            "name": "右",
+            "rocket": "R98",
+            "eta": 8.493,
+            "direction": 90.0,
+            "clearance": 50.958,
+            "open": true,
+            "losesSight": false,
+            "score": 50.958,
+            "chosen": false
+          }
+        ],
+        "trigger": {
+          "requested": false,
+          "command": false,
+          "reason": "未请求开火",
+          "error": null,
+          "tolerance": null,
+          "distance": null,
+          "ammo": 50,
+          "preferred": 2,
+          "switching": false,
+          "gates": [
+            {
+              "label": "请求开火",
+              "ok": false
+            },
+            {
+              "label": "无需换枪",
+              "ok": true
+            },
+            {
+              "label": "有瞄准点",
+              "ok": false
+            },
+            {
+              "label": "进入瞄准容差",
+              "ok": false
+            },
+            {
+              "label": "有可用弹药或徒手",
+              "ok": true
+            },
+            {
+              "label": "避开火箭近距风险",
+              "ok": true
+            }
+          ]
+        }
+      },
+      {
+        "tic": 253,
+        "position": [
+          380.0,
+          0.0
+        ],
+        "command": [
+          1,
+          0,
+          45,
+          -0.0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "paths": [
+          {
+            "name": "原路线",
+            "rocket": "R98",
+            "eta": 6.493,
+            "direction": null,
+            "clearance": 0.0,
+            "open": true,
+            "losesSight": false,
+            "score": 0.0,
+            "chosen": false
+          },
+          {
+            "name": "左",
+            "rocket": "R98",
+            "eta": 6.493,
+            "direction": 270.0,
+            "clearance": 38.958,
+            "open": true,
+            "losesSight": true,
+            "score": 14.957999999999998,
+            "chosen": false
+          },
+          {
+            "name": "右",
+            "rocket": "R98",
+            "eta": 6.493,
+            "direction": 90.0,
+            "clearance": 38.958,
+            "open": true,
+            "losesSight": false,
+            "score": 38.958,
+            "chosen": true
+          }
+        ],
+        "trigger": {
+          "requested": true,
+          "command": true,
+          "reason": "已生成攻击指令",
+          "error": 0.0,
+          "tolerance": 2.3,
+          "distance": 759.86,
+          "ammo": 50,
+          "preferred": 2,
+          "switching": false,
+          "gates": [
+            {
+              "label": "请求开火",
+              "ok": true
+            },
+            {
+              "label": "无需换枪",
+              "ok": true
+            },
+            {
+              "label": "有瞄准点",
+              "ok": true
+            },
+            {
+              "label": "进入瞄准容差",
+              "ok": true
+            },
+            {
+              "label": "有可用弹药或徒手",
+              "ok": true
+            },
+            {
+              "label": "避开火箭近距风险",
+              "ok": true
+            }
+          ]
+        }
+      },
+      {
+        "tic": 255,
+        "position": [
+          380.0,
+          0.0
+        ],
+        "command": [
+          0,
+          0,
+          -45,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "paths": [
+          {
+            "name": "原路线",
+            "rocket": "R98",
+            "eta": 4.493,
+            "direction": null,
+            "clearance": 0.0,
+            "open": true,
+            "losesSight": false,
+            "score": 0.0,
+            "chosen": false
+          },
+          {
+            "name": "左",
+            "rocket": "R98",
+            "eta": 4.493,
+            "direction": 270.0,
+            "clearance": 38.0,
+            "open": true,
+            "losesSight": false,
+            "score": 38.0,
+            "chosen": true
+          },
+          {
+            "name": "右",
+            "rocket": "R98",
+            "eta": 4.493,
+            "direction": 90.0,
+            "clearance": 38.0,
+            "open": true,
+            "losesSight": false,
+            "score": 38.0,
+            "chosen": false
+          }
+        ],
+        "trigger": {
+          "requested": false,
+          "command": false,
+          "reason": "未请求开火",
+          "error": null,
+          "tolerance": null,
+          "distance": null,
+          "ammo": 50,
+          "preferred": 2,
+          "switching": false,
+          "gates": [
+            {
+              "label": "请求开火",
+              "ok": false
+            },
+            {
+              "label": "无需换枪",
+              "ok": true
+            },
+            {
+              "label": "有瞄准点",
+              "ok": false
+            },
+            {
+              "label": "进入瞄准容差",
+              "ok": false
+            },
+            {
+              "label": "有可用弹药或徒手",
+              "ok": true
+            },
+            {
+              "label": "避开火箭近距风险",
+              "ok": true
+            }
+          ]
+        }
+      },
+      {
+        "tic": 257,
+        "position": [
+          380.0,
+          0.0
+        ],
+        "command": [
+          0,
+          0,
+          -45,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "paths": [
+          {
+            "name": "原路线",
+            "rocket": "R98",
+            "eta": 2.4930000000000008,
+            "direction": 0,
+            "clearance": 0.0,
+            "open": true,
+            "losesSight": false,
+            "score": 0.0,
+            "chosen": false
+          },
+          {
+            "name": "左",
+            "rocket": "R98",
+            "eta": 2.4930000000000008,
+            "direction": 270.0,
+            "clearance": 38.0,
+            "open": true,
+            "losesSight": false,
+            "score": 38.0,
+            "chosen": true
+          },
+          {
+            "name": "右",
+            "rocket": "R98",
+            "eta": 2.4930000000000008,
+            "direction": 90.0,
+            "clearance": 38.0,
+            "open": true,
+            "losesSight": false,
+            "score": 38.0,
+            "chosen": false
+          }
+        ],
+        "trigger": {
+          "requested": false,
+          "command": false,
+          "reason": "未请求开火",
+          "error": null,
+          "tolerance": null,
+          "distance": null,
+          "ammo": 50,
+          "preferred": 2,
+          "switching": false,
+          "gates": [
+            {
+              "label": "请求开火",
+              "ok": false
+            },
+            {
+              "label": "无需换枪",
+              "ok": true
+            },
+            {
+              "label": "有瞄准点",
+              "ok": false
+            },
+            {
+              "label": "进入瞄准容差",
+              "ok": false
+            },
+            {
+              "label": "有可用弹药或徒手",
+              "ok": true
+            },
+            {
+              "label": "避开火箭近距风险",
+              "ok": true
+            }
+          ]
+        }
+      }
+    ],
+    "pain": [
+      {
+        "type": "hurt",
+        "tic": 259,
+        "name": "受伤",
+        "yaw": 180.0,
+        "amount": 40,
+        "source": null,
+        "strength": ""
+      },
+      {
+        "type": "hurt",
+        "tic": 259,
+        "name": "受伤",
+        "yaw": 180.0,
+        "amount": 114,
+        "source": null,
+        "strength": ""
+      }
+    ],
+    "bystander": [
+      {
+        "type": "sound",
+        "tic": 259,
+        "name": "爆炸声",
+        "yaw": 270.0,
+        "amount": 0,
+        "source": null,
+        "strength": "中"
+      }
+    ],
+    "events": [
+      {
+        "seq": 5,
+        "tic": 215,
+        "kind": "fire",
+        "actor": 3,
+        "target": 0,
+        "x": -379.8552,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 6,
+        "tic": 259,
+        "kind": "damage",
+        "actor": 3,
+        "target": 2,
+        "x": 350.1448,
+        "y": 0.0,
+        "vx": 380.0,
+        "vy": 0.0,
+        "dx": 20.0,
+        "dy": 0.0,
+        "yaw": 180.0,
+        "origin_valid": 1,
+        "amount": 40,
+        "splash": 0
+      },
+      {
+        "seq": 7,
+        "tic": 259,
+        "kind": "explosion",
+        "actor": 3,
+        "target": 0,
+        "x": 350.1448,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 8,
+        "tic": 259,
+        "kind": "damage",
+        "actor": 3,
+        "target": 2,
+        "x": 350.1448,
+        "y": 0.0,
+        "vx": 380.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 180.0,
+        "origin_valid": 1,
+        "amount": 114,
+        "splash": 1
+      },
+      {
+        "seq": 9,
+        "tic": 259,
+        "kind": "death",
+        "actor": 3,
+        "target": 2,
+        "x": 350.1448,
+        "y": 0.0,
+        "vx": 380.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 180.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      }
+    ],
+    "impact": {
+      "tic": 259,
+      "position": [
+        380.0,
+        0.0
+      ],
+      "hp": 0,
+      "wall_blocks_listener": true,
+      "shooter_visible": false
+    },
+    "passed": true
+  },
+  "double": {
+    "events": [
+      {
+        "seq": 5,
+        "tic": 111,
+        "kind": "fire",
+        "actor": 1,
+        "target": 0,
+        "x": 220.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 6,
+        "tic": 111,
+        "kind": "fire",
+        "actor": 3,
+        "target": 0,
+        "x": -220.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 7,
+        "tic": 115,
+        "kind": "damage",
+        "actor": 1,
+        "target": 2,
+        "x": 16.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 180.0,
+        "origin_valid": 1,
+        "amount": 10,
+        "splash": 0
+      },
+      {
+        "seq": 8,
+        "tic": 115,
+        "kind": "damage",
+        "actor": 3,
+        "target": 2,
+        "x": -16.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 180.0,
+        "origin_valid": 1,
+        "amount": 10,
+        "splash": 0
+      }
+    ],
+    "slots": [
+      2,
+      1,
+      0
+    ],
+    "capture": 115,
+    "hurts": [
+      {
+        "type": "hurt",
+        "tic": 115,
+        "name": "受伤",
+        "yaw": 0.0,
+        "amount": 10,
+        "source": null,
+        "strength": ""
+      },
+      {
+        "type": "hurt",
+        "tic": 115,
+        "name": "受伤",
+        "yaw": 180.0,
+        "amount": 10,
+        "source": null,
+        "strength": ""
+      }
+    ],
+    "visible": [],
+    "passed": true
+  },
+  "cover": {
+    "events": [
+      {
+        "seq": 3,
+        "tic": 104,
+        "kind": "fire",
+        "actor": 1,
+        "target": 0,
+        "x": 210.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 4,
+        "tic": 108,
+        "kind": "damage",
+        "actor": 1,
+        "target": 2,
+        "x": -164.0,
+        "y": 0.0,
+        "vx": -180.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 10,
+        "splash": 0
+      },
+      {
+        "seq": 5,
+        "tic": 118,
+        "kind": "fire",
+        "actor": 1,
+        "target": 0,
+        "x": 210.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 6,
+        "tic": 132,
+        "kind": "fire",
+        "actor": 1,
+        "target": 0,
+        "x": 210.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 7,
+        "tic": 136,
+        "kind": "damage",
+        "actor": 1,
+        "target": 2,
+        "x": -176.4962,
+        "y": 13.638,
+        "vx": -192.4875,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 15,
+        "splash": 0
+      }
+    ],
+    "slots": [
+      1,
+      0
+    ],
+    "tactics": [
+      {
+        "tic": 145,
+        "tactic": "等待",
+        "reason": "[P2] 旧线索 98%，预瞄距离 416，掩体 0%"
+      },
+      {
+        "tic": 329,
+        "tactic": "接近",
+        "reason": "寻找新的交战线索"
+      }
+    ],
+    "injury": {
+      "tic": 137,
+      "hp": 75,
+      "weapon": 2
+    },
+    "hidden": {
+      "tic": 181,
+      "hp": 100,
+      "weapon": 3,
+      "retained": {
+        "id": "P2",
+        "name": "选手 P2",
+        "kind": "enemy",
+        "seen": 143,
+        "count": 1,
+        "danger": 0.414,
+        "taken": 0,
+        "dealt": 25,
+        "losses": 0,
+        "wins": 0,
+        "recalled": null,
+        "confidence": 0.648,
+        "x": -205.77,
+        "y": 19.16,
+        "detail": "伤害交换 · 受 0 / 给 25 · 负 0 / 胜 0 · (-206, 19) · 轻伤 · 武器 2 · 朝向 71°"
+      },
+      "last": {
+        "tic": 143,
+        "seen": {
+          "x": -205.77,
+          "y": 19.16,
+          "yaw": 71.2,
+          "vx": -0.99,
+          "vy": 5.29,
+          "injury": "轻伤",
+          "weapon": 2,
+          "id": "P2",
+          "kind": "enemy",
+          "name": "选手 P2"
+        },
+        "hp": 75
+      }
+    },
+    "passed": true
+  },
+  "range": {
+    "slots": [
+      1,
+      0
+    ],
+    "events": [
+      {
+        "seq": 3,
+        "tic": 105,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": -160.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 4,
+        "tic": 109,
+        "kind": "damage",
+        "actor": 2,
+        "target": 1,
+        "x": 150.2027,
+        "y": 4.9944,
+        "vx": 166.1773,
+        "vy": 17.5991,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 100.4041,
+        "origin_valid": 1,
+        "amount": 10,
+        "splash": 0
+      },
+      {
+        "seq": 5,
+        "tic": 125,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": -160.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 6,
+        "tic": 129,
+        "kind": "damage",
+        "actor": 2,
+        "target": 1,
+        "x": 146.1653,
+        "y": 108.783,
+        "vx": 162.1936,
+        "vy": 122.0485,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 102.041,
+        "origin_valid": 1,
+        "amount": 10,
+        "splash": 0
+      },
+      {
+        "seq": 7,
+        "tic": 139,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": -160.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 8,
+        "tic": 153,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": -160.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 9,
+        "tic": 189,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": -160.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 10,
+        "tic": 193,
+        "kind": "damage",
+        "actor": 2,
+        "target": 1,
+        "x": 145.0122,
+        "y": -113.4055,
+        "vx": 161.0278,
+        "vy": -122.6667,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 263.1116,
+        "origin_valid": 1,
+        "amount": 15,
+        "splash": 0
+      },
+      {
+        "seq": 11,
+        "tic": 203,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": -160.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 12,
+        "tic": 207,
+        "kind": "damage",
+        "actor": 2,
+        "target": 1,
+        "x": 171.2134,
+        "y": -109.7282,
+        "vx": 167.0112,
+        "vy": -125.7114,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 263.1116,
+        "origin_valid": 1,
+        "amount": 10,
+        "splash": 0
+      },
+      {
+        "seq": 13,
+        "tic": 222,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": -160.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 14,
+        "tic": 236,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": -160.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 15,
+        "tic": 250,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": -160.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 16,
+        "tic": 264,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": -160.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 17,
+        "tic": 278,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": -160.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 18,
+        "tic": 292,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": -160.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 19,
+        "tic": 306,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": -160.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 20,
+        "tic": 320,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": -160.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 21,
+        "tic": 334,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": -160.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 22,
+        "tic": 348,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": -160.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 23,
+        "tic": 362,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": -160.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 24,
+        "tic": 376,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": -160.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 25,
+        "tic": 390,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": -160.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 26,
+        "tic": 404,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": -160.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 27,
+        "tic": 418,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": -160.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 28,
+        "tic": 432,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": -160.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 29,
+        "tic": 446,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": -160.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 30,
+        "tic": 460,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": -160.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 31,
+        "tic": 474,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": -160.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 32,
+        "tic": 488,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": -160.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 33,
+        "tic": 502,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": -160.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 34,
+        "tic": 516,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": -160.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 35,
+        "tic": 530,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": -160.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 36,
+        "tic": 544,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": -160.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 37,
+        "tic": 558,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": -160.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 38,
+        "tic": 572,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": -160.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 39,
+        "tic": 586,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": -160.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 40,
+        "tic": 600,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": -160.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 41,
+        "tic": 614,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": -160.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 42,
+        "tic": 628,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": -160.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 43,
+        "tic": 642,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": -160.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 44,
+        "tic": 656,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": -160.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 45,
+        "tic": 670,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": -160.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 46,
+        "tic": 684,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": -160.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 47,
+        "tic": 698,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": -160.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 48,
+        "tic": 712,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": -160.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 49,
+        "tic": 726,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": -160.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 50,
+        "tic": 740,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": -160.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 51,
+        "tic": 754,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": -160.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 52,
+        "tic": 768,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": -160.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 53,
+        "tic": 782,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": -160.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 54,
+        "tic": 796,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": -160.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 55,
+        "tic": 810,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": -160.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 56,
+        "tic": 824,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": -160.0,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      }
+    ],
+    "follow": {
+      "tic": 209,
+      "visible_frames": 54,
+      "mean_abs_degrees": 2.024,
+      "hits": 4,
+      "shots": 6
+    },
+    "empty": {
+      "tic": 829,
+      "trigger": {
+        "requested": true,
+        "command": false,
+        "reason": "本次切换武器",
+        "error": 0.0,
+        "tolerance": 2.5050928672413995,
+        "distance": 320.0,
+        "ammo": 0,
+        "preferred": 1,
+        "switching": true,
+        "gates": [
+          {
+            "label": "请求开火",
+            "ok": true
+          },
+          {
+            "label": "无需换枪",
+            "ok": false
+          },
+          {
+            "label": "有瞄准点",
+            "ok": true
+          },
+          {
+            "label": "进入瞄准容差",
+            "ok": true
+          },
+          {
+            "label": "有可用弹药或徒手",
+            "ok": false
+          },
+          {
+            "label": "避开火箭近距风险",
+            "ok": true
+          }
+        ]
+      }
+    },
+    "fist": {
+      "tic": 853,
+      "ammo": 0
+    },
+    "passed": true
+  },
+  "route": {
+    "route": [
+      {
+        "tic": 103,
+        "position": [
+          -380.0,
+          0.0
+        ],
+        "move": "沿路径绕行 · 326°"
+      },
+      {
+        "tic": 113,
+        "position": [
+          -337.255,
+          -34.227
+        ],
+        "move": "沿路径绕行 · 328°"
+      },
+      {
+        "tic": 123,
+        "position": [
+          -275.002,
+          -73.954
+        ],
+        "move": "沿路径绕行 · 328°"
+      },
+      {
+        "tic": 133,
+        "position": [
+          -212.111,
+          -113.412
+        ],
+        "move": "沿路径绕行 · 355°"
+      },
+      {
+        "tic": 143,
+        "position": [
+          -141.479,
+          -123.911
+        ],
+        "move": "沿路径绕行 · 358°"
+      },
+      {
+        "tic": 153,
+        "position": [
+          -67.242,
+          -126.933
+        ],
+        "move": "沿路径绕行 · 358°"
+      },
+      {
+        "tic": 163,
+        "position": [
+          -14.993,
+          -95.991
+        ],
+        "move": "沿路径绕行 · 55°"
+      },
+      {
+        "tic": 173,
+        "position": [
+          27.8,
+          -36.351
+        ],
+        "move": "沿路径绕行 · 55°"
+      },
+      {
+        "tic": 183,
+        "position": [
+          79.163,
+          -1.007
+        ],
+        "move": "直达 · 0°"
+      },
+      {
+        "tic": 193,
+        "position": [
+          151.811,
+          -0.377
+        ],
+        "move": "直达 · 0°"
+      },
+      {
+        "tic": 203,
+        "position": [
+          226.184,
+          -0.254
+        ],
+        "move": "直达 · 0°"
+      },
+      {
+        "tic": 213,
+        "position": [
+          284.019,
+          -0.119
+        ],
+        "move": "停留"
+      }
+    ],
+    "start": [
+      -380.0,
+      0.0
+    ],
+    "walls": [
+      [
+        -160,
+        -100,
+        -64,
+        100
+      ],
+      [
+        80,
+        30,
+        144,
+        300
+      ],
+      [
+        80,
+        -300,
+        144,
+        -30
+      ]
+    ],
+    "goal": [
+      300,
+      0
+    ],
+    "arrival": {
+      "tic": 213,
+      "position": [
+        284.019,
+        -0.119
+      ]
+    },
+    "passed": true
+  },
+  "blocked": {
+    "motion": [
+      {
+        "tic": 103,
+        "position": [
+          -220.0,
+          0.0
+        ],
+        "feedback": "出生",
+        "move": "停留"
+      },
+      {
+        "tic": 109,
+        "position": [
+          -220.0,
+          0.0
+        ],
+        "feedback": "保持",
+        "move": "停留"
+      },
+      {
+        "tic": 115,
+        "position": [
+          -220.0,
+          0.0
+        ],
+        "feedback": "保持",
+        "move": "停留"
+      },
+      {
+        "tic": 121,
+        "position": [
+          -220.0,
+          0.0
+        ],
+        "feedback": "保持",
+        "move": "停留"
+      },
+      {
+        "tic": 127,
+        "position": [
+          -220.0,
+          0.0
+        ],
+        "feedback": "保持",
+        "move": "停留"
+      },
+      {
+        "tic": 133,
+        "position": [
+          -220.0,
+          0.0
+        ],
+        "feedback": "保持",
+        "move": "停留"
+      },
+      {
+        "tic": 139,
+        "position": [
+          -207.195,
+          0.0
+        ],
+        "feedback": "移动 8.7",
+        "move": "直达 · 0°"
+      },
+      {
+        "tic": 145,
+        "position": [
+          -168.148,
+          0.0
+        ],
+        "feedback": "移动 14.1",
+        "move": "直达 · 0°"
+      },
+      {
+        "tic": 151,
+        "position": [
+          -124.233,
+          0.0
+        ],
+        "feedback": "移动 14.8",
+        "move": "直达 · 0°"
+      },
+      {
+        "tic": 157,
+        "position": [
+          -79.653,
+          0.0
+        ],
+        "feedback": "移动 14.8",
+        "move": "直达 · 0°"
+      },
+      {
+        "tic": 163,
+        "position": [
+          -35.035,
+          0.0
+        ],
+        "feedback": "移动 14.8",
+        "move": "直达 · 0°"
+      },
+      {
+        "tic": 169,
+        "position": [
+          -32.258,
+          0.0
+        ],
+        "feedback": "移动 0.0",
+        "move": "直达 · 0°"
+      },
+      {
+        "tic": 175,
+        "position": [
+          -32.258,
+          0.0
+        ],
+        "feedback": "移动 0.0",
+        "move": "直达 · 0°"
+      },
+      {
+        "tic": 181,
+        "position": [
+          -32.258,
+          0.0
+        ],
+        "feedback": "移动 0.0",
+        "move": "受阻，脱困 · 180°"
+      },
+      {
+        "tic": 187,
+        "position": [
+          -57.403,
+          0.0
+        ],
+        "feedback": "移动 12.3",
+        "move": "受阻，脱困 · 180°"
+      }
+    ],
+    "attempt": {
+      "tic": 181,
+      "position": [
+        -32.258,
+        0.0
+      ]
+    },
+    "freed": {
+      "tic": 189,
+      "position": [
+        -71.843,
+        0.0
+      ]
+    },
+    "passed": true
+  },
+  "self": {
+    "events": [
+      {
+        "seq": 3,
+        "tic": 205,
+        "kind": "fire",
+        "actor": 2,
+        "target": 0,
+        "x": -379.8552,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 4,
+        "tic": 215,
+        "kind": "explosion",
+        "actor": 2,
+        "target": 0,
+        "x": -316.5219,
+        "y": 0.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 0,
+        "splash": 0
+      },
+      {
+        "seq": 5,
+        "tic": 215,
+        "kind": "damage",
+        "actor": 2,
+        "target": 2,
+        "x": -316.5219,
+        "y": 0.0,
+        "vx": -379.8552,
+        "vy": 0.0,
+        "dx": 0.0,
+        "dy": 0.0,
+        "yaw": 0.0,
+        "origin_valid": 1,
+        "amount": 54,
+        "splash": 1
+      }
+    ],
+    "slots": [
+      1,
+      0
+    ],
+    "before": {
+      "hp": 100,
+      "armor": 100,
+      "taken": 0
+    },
+    "tic": 215,
+    "hurts": [
+      {
+        "type": "hurt",
+        "tic": 215,
+        "name": "受伤",
+        "yaw": 0.0,
+        "amount": 54,
+        "source": null,
+        "strength": ""
+      }
+    ],
+    "after": {
+      "hp": 46,
+      "armor": 74,
+      "taken": 54
+    },
+    "passed": true
+  }
+}

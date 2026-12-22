@@ -1,0 +1,28 @@
+--- a/src/vizdoom/src/g_game.cpp
++++ b/src/vizdoom/src/g_game.cpp
+@@ -1606,6 +1606,25 @@
+ 			}
+ 		}
+ 	}
++	// MindTrace opt-in for separated arenas. G_CheckSpot rejects type 0,
++	// but FPlayerStart stores 0 for every DM start. Preserve the usual draw,
++	// then avoid overlapping an earlier seat on the initial spawn only.
++	if (!players[playernum].mo && Args->CheckParm("-mt_distinct_starts"))
++	{
++		unsigned int start = 0;
++		while (start < selections && spot != &deathmatchstarts[start]) ++start;
++		for (unsigned int d = 0; d < selections; ++d)
++		{
++			FPlayerStart *candidate = &deathmatchstarts[(start + d) % selections];
++			FPlayerStart probe = *candidate;
++			probe.type = playernum + 1;
++			if (G_CheckSpot(playernum, &probe))
++			{
++				spot = candidate;
++				break;
++			}
++		}
++	}
+ 	AActor *mo = P_SpawnPlayer(spot, playernum);
+ 	if (mo != NULL) P_PlayerStartStomp(mo);
+ 

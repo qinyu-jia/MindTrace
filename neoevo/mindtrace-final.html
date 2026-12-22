@@ -1,0 +1,1911 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MindTrace · 思维轨迹 — 设计手记</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f7faff;
+      --ink: #1a1d24;
+      --ink-body: #343a44;
+      --ink-soft: #636b78;
+      --ink-muted: #98a1ae;
+      --blue: #2677f6;
+      --blue-recede: #8698b0;
+      --blue-note: #3569b8;
+      --rule: #e4e8ef;
+      --rule-strong: #cdd5e1;
+      --font-sans: "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+      --font-serif: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+      --font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, Consolas, monospace;
+      --measure: 680px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 17px;
+      line-height: 1.92;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: var(--blue-note);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(53, 105, 184, 0.28);
+      transition: color 180ms ease, border-color 180ms ease;
+    }
+    a:hover {
+      color: var(--blue);
+      border-bottom-color: var(--blue);
+    }
+
+    img, video, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* Auto-hiding minimal top nav: hidden on cover, revealed only when scrolling up */
+    .topnav {
+      position: fixed;
+      inset: 0 0 auto;
+      height: 60px;
+      padding: 0 clamp(1.25rem, 5vw, 3.5rem);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(20, 26, 36, 0.07);
+      z-index: 30;
+      font-size: 14px;
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 280ms cubic-bezier(0.22, 0.65, 0.27, 1), opacity 220ms ease;
+    }
+    .topnav.is-visible {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .topnav a {
+      border-bottom: none;
+      color: var(--ink-soft);
+    }
+    .topnav a:hover, .topnav a.is-active {
+      color: var(--blue);
+    }
+    .topnav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: var(--ink) !important;
+      letter-spacing: -0.01em;
+    }
+    .topnav-links {
+      display: flex;
+      gap: 2.2rem;
+    }
+    .topnav-archive {
+      border: 1px solid var(--rule) !important;
+      border-radius: 999px;
+      padding: 3px 14px;
+      font-size: 13px;
+    }
+
+    /* Whisper-quiet continuous right-margin thread */
+    #thread {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      overflow: visible;
+      pointer-events: none;
+      z-index: 1;
+    }
+    #thread .thread-lead {
+      fill: var(--blue);
+      stroke: none;
+      opacity: 1;
+    }
+    #thread path.thread-line {
+      fill: none;
+      stroke: var(--blue);
+      stroke-width: 1.35;
+      stroke-linecap: round;
+      opacity: 0.34;
+    }
+
+    /* =========================================================
+       PROLOGUE · 首屏（Opus 审美 + Helium 17 血悬念钩子）
+       ========================================================= */
+    .prologue {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 1.5rem 6rem;
+      text-align: center;
+      overflow: hidden;
+    }
+    #dot-field {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .hero-mark {
+      position: relative;
+      z-index: 2;
+      width: min(62vw, 820px);
+      margin: -3vh 0 0;
+    }
+    .hero-mark svg {
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+    .hero-sub {
+      position: relative;
+      z-index: 2;
+      margin: 0.5rem 0 0;
+      font-family: var(--font-serif);
+      font-size: clamp(16px, 1.4vw, 20px);
+      letter-spacing: 0.5em;
+      text-indent: 0.5em;
+      color: var(--ink-soft);
+    }
+    .hero-hook {
+      position: relative;
+      z-index: 2;
+      margin: 2.4rem 0 0;
+      max-width: 490px;
+      font-family: var(--font-serif);
+      font-size: clamp(15px, 1.2vw, 16.5px);
+      line-height: 1.9;
+      color: var(--ink-body);
+    }
+    .hero-hook strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .scroll-cue {
+      position: absolute;
+      bottom: 6%;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      letter-spacing: 0.16em;
+      color: var(--ink-soft);
+      border-bottom: none;
+    }
+    .scroll-cue-ring {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid rgba(38, 119, 246, 0.52);
+      color: var(--blue);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      line-height: 1;
+      transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+    }
+    .scroll-cue:hover .scroll-cue-ring {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+
+    /* Typography — serif headings, natural CJK spacing, lighter weight */
+    .chapter-kicker {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      color: var(--blue-note);
+      margin-bottom: 0.9rem;
+    }
+    h2 {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: clamp(27px, 2.8vw, 39px);
+      line-height: 1.42;
+      letter-spacing: 0.015em;
+      color: var(--ink);
+      margin: 0 0 1.4rem;
+      text-wrap: balance;
+    }
+    h3 {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: 20.5px;
+      line-height: 1.45;
+      letter-spacing: 0.01em;
+      color: var(--ink);
+      margin: 2.2rem 0 0.7rem;
+    }
+
+    /* =========================================================
+       ACT I · PROPERTIES × RULES (双幕镜像)
+       ========================================================= */
+    .open-act {
+      position: relative;
+      z-index: 2;
+      padding: 130px clamp(1.25rem, 6vw, 4rem) 40px;
+      text-align: center;
+    }
+    .open-act > h2 {
+      font-size: clamp(32px, 4.1vw, 56px);
+      margin-bottom: 0.5rem;
+    }
+
+    .mirror {
+      display: grid;
+      grid-template-columns: 1fr 2.4fr 1fr;
+      max-width: 1360px;
+      margin: 68px auto 96px;
+      align-items: center;
+      column-gap: clamp(1.2rem, 3vw, 3rem);
+    }
+    .mirror-head-left, .mirror-head-right {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      margin-bottom: 1.2rem;
+    }
+    .mirror-head-left { text-align: right; }
+    .mirror-head-right { text-align: left; }
+    .mirror-en {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(24px, 2.8vw, 44px);
+      line-height: 1.15;
+      color: var(--blue);
+    }
+    .mirror-zh {
+      font-size: 14px;
+      letter-spacing: 0.16em;
+      color: var(--ink-soft);
+    }
+    .mirror-media {
+      grid-column: 2;
+      grid-row: 1 / 3;
+      width: 100%;
+    }
+    .mirror-media video,
+    .mirror-media img {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--rule);
+      background: #14171c;
+    }
+    .mirror-media video { aspect-ratio: 16 / 9; object-fit: cover; }
+    .mirror-media img { aspect-ratio: 1.6129; object-fit: cover; }
+
+    /* Minimal synced phase indicator under BotW video */
+    .phase-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: 10px;
+      border-top: 1px solid var(--rule);
+    }
+    .phase-step {
+      padding: 8px 6px 2px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      text-align: center;
+      border-top: 2px solid transparent;
+      margin-top: -1px;
+      transition: color 260ms ease, border-color 260ms ease;
+    }
+    .phase-step.is-lit {
+      color: var(--blue);
+      border-top-color: var(--blue);
+    }
+
+    .mirror ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      line-height: 2.25;
+      font-size: 16px;
+      color: var(--ink-muted);
+    }
+    .mirror-list-left { grid-column: 1; grid-row: 2; text-align: right; align-self: start; }
+    .mirror-list-right { grid-column: 3; grid-row: 2; text-align: left; align-self: start; }
+    .mirror li {
+      transition: color 300ms ease;
+    }
+    .mirror li.is-lit {
+      color: var(--blue);
+    }
+    .mirror--static ul {
+      color: var(--ink-body);
+    }
+    .trait-val {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--blue-note);
+      margin-left: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+    .trait-bar {
+      display: block;
+      width: 100%;
+      max-width: 132px;
+      height: 2px;
+      background: var(--rule);
+      margin: 2px 0 12px auto;
+      position: relative;
+    }
+    .trait-bar i {
+      position: absolute;
+      inset: 0 auto 0 0;
+      background: var(--blue);
+      opacity: 0.72;
+    }
+    .mirror figcaption {
+      grid-column: 1 / -1;
+      margin-top: 14px;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      text-align: center;
+    }
+
+    .question-beat {
+      max-width: var(--measure);
+      margin: 130px auto 56px;
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: clamp(28px, 3.6vw, 48px);
+      line-height: 1.5;
+      letter-spacing: 0.015em;
+      text-align: center;
+      color: var(--ink);
+    }
+
+    /* Zelda prose right under the Zelda video inside Act I */
+    .zelda-prose {
+      max-width: var(--measure);
+      margin: 4.5rem auto 3rem;
+      text-align: left;
+      color: var(--ink-body);
+    }
+    .zelda-prose h3 {
+      margin: 0 0 1.2rem;
+      font-size: clamp(23px, 2.2vw, 28px);
+    }
+    .zelda-prose p { margin: 0 0 1.2rem; }
+    .zelda-prose strong { color: var(--ink); font-weight: 600; }
+
+    /* 2-up GDC Proof Plates (unified calm hairline styling) */
+    .proof-strip {
+      position: relative;
+      z-index: 2;
+      max-width: 1020px;
+      margin: 2.5rem auto 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1.18fr 1fr;
+      gap: 24px;
+      align-items: start;
+      text-align: left;
+    }
+    .proof-strip .plate {
+      margin: 0;
+    }
+
+    /* Single-column manuscript + right margin notes */
+    .manuscript {
+      position: relative;
+      z-index: 2;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 clamp(1.25rem, 4vw, 2.5rem);
+      counter-reset: note 0;
+    }
+    .manuscript--plain {
+      counter-reset: none;
+    }
+    .prose-section {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, var(--measure)) minmax(0, 1fr);
+      padding: 66px 0;
+    }
+    .prose-section + .prose-section .prose-col {
+      border-top: 1px solid var(--rule);
+      padding-top: 66px;
+    }
+    .prose-col {
+      grid-column: 2;
+      min-width: 0;
+    }
+    .prose-col p, .prose-col li { color: var(--ink-body); }
+    .prose-col p { margin: 0 0 1.2rem; }
+    .prose-col p:last-child { margin-bottom: 0; }
+    .prose-col ul { margin: 1.1rem 0 1.4rem; padding-left: 1.2rem; }
+    .prose-col li { margin: 0.6rem 0; }
+    .prose-col li::marker { color: var(--blue); }
+    .prose-col strong, .prose-col b { color: var(--ink); font-weight: 600; }
+
+    .manuscript:not(.manuscript--plain) .prose-section h2::before {
+      counter-increment: note;
+      content: "手记  /  " counter(note, decimal-leading-zero);
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: var(--blue-note);
+      margin-bottom: 14px;
+    }
+
+    /* Margin notes — readable size & deep slate-blue */
+    .margin-col {
+      grid-column: 3;
+      padding-left: 2.2rem;
+      padding-top: 3.1rem;
+      align-self: start;
+    }
+    .aside-note {
+      margin: 0 0 1.4rem;
+      padding-left: 0.9rem;
+      border-left: 2px solid rgba(53, 105, 184, 0.36);
+      font-family: var(--font-serif);
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--blue-note);
+    }
+
+    /* In-column archival plates */
+    .plate { margin: 2.1rem 0; }
+    .plate img {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--rule);
+    }
+    .plate figcaption {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--ink-soft);
+      text-align: left;
+      line-height: 1.65;
+    }
+    .plate figcaption b {
+      font-family: var(--font-mono);
+      font-weight: 500;
+      color: var(--ink);
+      margin-right: 8px;
+    }
+
+    /* Exact inline SVG comic crops */
+    .comic-frame {
+      margin: 2.2rem auto;
+      max-width: 520px;
+    }
+    .comic-frame--emperor {
+      max-width: 340px;
+    }
+    .comic-frame svg {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--rule);
+      background: #fff;
+    }
+    .comic-frame figcaption {
+      margin-top: 10px;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      text-align: center;
+    }
+
+    /* Tables + subtle inline attention meters */
+    .table-wrap {
+      margin: 2rem 0;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15px;
+      line-height: 1.7;
+      min-width: 420px;
+      font-variant-numeric: tabular-nums;
+    }
+    caption {
+      text-align: left;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      padding-bottom: 10px;
+    }
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 13px 10px;
+      border-bottom: 1px solid var(--rule);
+    }
+    th {
+      color: var(--blue-note);
+      background: var(--surface);
+      font-weight: 600;
+    }
+    td:first-child { white-space: nowrap; }
+    .attn-meter {
+      display: block;
+      height: 3px;
+      max-width: 140px;
+      background: var(--rule);
+      margin-top: 6px;
+      position: relative;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .attn-meter i {
+      position: absolute;
+      inset: 0 auto 0 0;
+      background: var(--blue);
+      opacity: 0.78;
+    }
+    .attn-meter--dim i {
+      background: var(--ink-muted);
+      opacity: 0.7;
+    }
+
+    /* Interactive 12-slot Memory Queue Simulator (Opus pure white + hairline blue) */
+    .mem-sim {
+      margin: 2rem 0 1.6rem;
+      padding: 20px 22px;
+      border: 1px solid var(--rule-strong);
+      border-radius: 10px;
+      background: #fcfdff;
+    }
+    .mem-sim-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 13px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .mem-sim-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--ink-soft);
+    }
+    .mem-sim-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13.5px;
+      color: var(--blue-note);
+      cursor: pointer;
+    }
+    .mem-sim-steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 14px 0 16px;
+    }
+    .mem-step-btn {
+      appearance: none;
+      background: #fff;
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
+    }
+    .mem-step-btn:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+    .mem-step-btn.is-active {
+      border-color: var(--blue);
+      color: var(--blue);
+      background: #eef4fe;
+    }
+    .mem-slots {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+    }
+    .mem-slot {
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      line-height: 1.35;
+      background: #fff;
+      color: var(--ink-body);
+      min-height: 52px;
+    }
+    .mem-slot .slot-num {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      margin-bottom: 3px;
+    }
+    .mem-slot.is-medkit {
+      border-color: var(--blue);
+      background: #eef4fe;
+      color: var(--blue);
+      font-weight: 600;
+    }
+    .mem-slot.is-recalled {
+      border-color: var(--blue);
+      background: #e3eeff;
+      color: #164fb0;
+      font-weight: 600;
+    }
+    .mem-sim-status {
+      margin: 14px 0 0;
+      font-size: 14px;
+      color: var(--ink-body);
+      line-height: 1.7;
+    }
+    .mem-sim-status strong.saved { color: var(--blue); }
+    .mem-sim-status strong.lost { color: #9c4a35; }
+
+    /* Decision Flow */
+    .flow {
+      margin: 2.2rem 0;
+      text-align: center;
+    }
+    .flow-node {
+      padding: 14px 16px;
+      border-top: 1px solid var(--rule);
+      background: var(--surface);
+    }
+    .flow-node b {
+      display: block;
+      color: var(--blue-note);
+      font-size: 15.5px;
+      margin-bottom: 4px;
+    }
+    .flow-node span {
+      display: block;
+      font-size: 14.5px;
+      color: var(--ink-soft);
+      line-height: 1.65;
+    }
+    .flow-arrow { color: var(--ink-muted); font-size: 14px; padding: 4px 0; }
+    .flow figcaption { margin-top: 10px; font-size: 13.5px; color: var(--ink-soft); }
+
+    /* =========================================================
+       ACT II · RESTRAINT — 完全静止，无翻转，无吸着
+       ========================================================= */
+    .restraint-room {
+      position: relative;
+      z-index: 2;
+      min-height: 78svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 1.5rem;
+    }
+    .restraint-room h2 {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(50px, 8.5vw, 132px);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--blue);
+      margin: 0.4rem 0 2rem;
+    }
+    .restraint-room p {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(19px, 2vw, 28px);
+      color: var(--ink);
+      line-height: 1.75;
+    }
+
+    /* =========================================================
+       ACT III · EMERGENCE — 时间轴 → 回放台 → 欢呼
+       ========================================================= */
+    .emergence-title {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(50px, 8.5vw, 132px);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--blue);
+      margin: 0.4rem 0 1.4rem;
+    }
+    .verification {
+      margin: 0 auto 2.8rem;
+      font-size: 15px;
+      color: var(--ink-soft);
+    }
+    .verification del { color: var(--ink-muted); margin-right: 1rem; }
+    .verification strong { color: var(--blue); font-weight: 600; }
+
+    /* Single-player backward trace timeline (175 / 173 / 125 / 85, no leading zeros) */
+    .desk-heading {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: clamp(22px, 2.3vw, 28px);
+      color: var(--ink);
+      margin: 0 0 1.4rem;
+    }
+    .rewind {
+      max-width: 820px;
+      margin: 4.5rem auto 2.2rem;
+      padding-top: 3.5rem;
+      border-top: 1px solid var(--rule);
+      text-align: center;
+    }
+    .rewind-prompt {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: clamp(22px, 2.5vw, 30px);
+      margin: 0 0 2rem;
+      color: var(--ink);
+    }
+    .timeline-chain {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.5rem;
+      padding-top: 1.4rem;
+    }
+    .timeline-chain::before {
+      content: "";
+      position: absolute;
+      left: 12%;
+      right: 12%;
+      top: 5px;
+      height: 1px;
+      background: rgba(38, 119, 246, 0.28);
+    }
+    .timeline-btn {
+      position: relative;
+      appearance: none;
+      background: none;
+      border: none;
+      padding: 0.75rem 0.5rem 0.5rem;
+      font: inherit;
+      font-size: 14px;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: color 180ms ease;
+    }
+    .timeline-btn::before {
+      content: "";
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #fff;
+      border: 1.5px solid rgba(38, 119, 246, 0.55);
+      transition: background 180ms ease, transform 180ms ease;
+    }
+    .timeline-btn b {
+      display: block;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(30px, 3.6vw, 44px);
+      line-height: 1.2;
+      color: var(--blue-note);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 0.35rem;
+    }
+    .timeline-btn:hover, .timeline-btn.is-chosen { color: var(--ink); }
+    .timeline-btn.is-chosen::before {
+      background: var(--blue);
+      transform: translateX(-50%) scale(1.25);
+    }
+    .timeline-btn.is-chosen b { color: var(--blue); }
+    .rewind-hint {
+      margin: 0.85rem 0 0;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    /* Interactive Replay Workbench (clear contrast bar separated from Echo's timeline) */
+    .desk-wrap {
+      max-width: 1120px;
+      margin: 0 auto 1.2rem;
+    }
+    .desk-jumps {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      margin-bottom: 1.1rem;
+    }
+    .desk-jumps-label {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+      margin-right: 0.4rem;
+    }
+    .desk-jumps button {
+      appearance: none;
+      background: #fff;
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font: inherit;
+      font-size: 13.5px;
+      color: var(--ink-body);
+      cursor: pointer;
+      transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
+    }
+    .desk-jumps button:hover, .desk-jumps button.is-chosen {
+      border-color: var(--blue);
+      color: var(--blue);
+      background: var(--surface);
+    }
+    #desk {
+      width: 100%;
+      height: min(74svh, 680px);
+      min-height: 460px;
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      background: #141517;
+      display: block;
+    }
+    .desk-cap {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--ink-soft);
+      text-align: center;
+    }
+    .match-notes {
+      max-width: var(--measure);
+      margin: 2.6rem auto 0;
+      text-align: left;
+      color: var(--ink-body);
+    }
+    .match-notes p { margin: 0 0 1rem; }
+    .open-q {
+      margin-top: 1.4rem;
+      padding: 14px 18px;
+      border-left: 2px solid var(--blue-recede);
+      background: #fafbfe;
+      font-size: 15px;
+      color: var(--ink-body);
+    }
+    .open-q span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: var(--ink-soft);
+      margin-bottom: 4px;
+    }
+
+    .outburst {
+      max-width: 780px;
+      margin: 5rem auto 2rem;
+      padding: 2.2rem 1.5rem;
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: clamp(20px, 2.4vw, 27px);
+      line-height: 1.75;
+      color: var(--blue-note);
+    }
+
+    /* Postscript: Handover (placed AFTER Emergence, as requested) + Ultra's Reply */
+    .speaker {
+      margin: 1.8rem 0 0.4rem;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--blue-note);
+      letter-spacing: 0.04em;
+    }
+    details.prompt-fold {
+      margin: 1.4rem 0 1.8rem;
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+    details.prompt-fold summary {
+      padding: 13px 18px;
+      cursor: pointer;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--blue-note);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    details.prompt-fold summary::-webkit-details-marker { display: none; }
+    details.prompt-fold summary::after {
+      content: "展开原文 +";
+      font-size: 13px;
+      color: var(--ink-soft);
+      font-weight: 400;
+    }
+    details.prompt-fold[open] summary::after {
+      content: "收起 −";
+    }
+    details.prompt-fold .fold-inner {
+      padding: 4px 18px 18px;
+      border-top: 1px solid var(--rule);
+      font-size: 15.5px;
+      color: var(--ink-body);
+    }
+    .letter-block {
+      margin: 2rem 0;
+      padding: 1.6rem 1.8rem;
+      border-left: 2px solid var(--blue);
+      background: var(--surface);
+      font-size: 16px;
+      line-height: 1.95;
+    }
+    .letter-block h3 {
+      margin-top: 0;
+      font-size: 18px;
+      color: var(--blue-note);
+    }
+
+    /* =========================================================
+       EPILOGUE · B + C (思考气泡 + Mind 退色 / Trace 留蓝)
+       ========================================================= */
+    .epilogue {
+      position: relative;
+      z-index: 2;
+      min-height: 92svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-evenly;
+      padding: 6rem 1.5rem 4rem;
+      text-align: center;
+    }
+    #thought {
+      position: relative;
+      max-width: 560px;
+      padding: 2.2rem 2.8rem;
+      font-family: var(--font-serif);
+      font-size: clamp(18px, 2vw, 22px);
+      line-height: 1.9;
+      color: var(--blue-note);
+    }
+    .thought-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+    }
+    #sign {
+      width: min(56vw, 580px);
+    }
+    #sign svg {
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+    #end-Mind, #end-link {
+      stroke: var(--blue);
+      transition: stroke 1.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+    #end-Trace {
+      stroke: var(--blue);
+    }
+    #sign.is-receded #end-Mind,
+    #sign.is-receded #end-link {
+      stroke: var(--blue-recede);
+    }
+    #sign.is-returning #end-Mind,
+    #sign.is-returning #end-link {
+      stroke: var(--blue);
+      transition: stroke 1.6s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+    .epilogue-links {
+      display: flex;
+      gap: 2rem;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+    }
+    .epilogue-links a { border-bottom: none; color: var(--ink-soft); }
+    .epilogue-links a:hover { color: var(--blue); }
+
+    @media (max-width: 1020px) {
+      .prose-section {
+        display: block;
+        max-width: var(--measure);
+        margin: 0 auto;
+        padding: 52px 0;
+      }
+      .margin-col {
+        padding-left: 0;
+        padding-top: 1.3rem;
+      }
+      .proof-strip {
+        grid-template-columns: 1fr;
+        max-width: var(--measure);
+      }
+    }
+    @media (max-width: 820px) {
+      html { font-size: 16px; }
+      .topnav-links { display: none; }
+      .hero-mark { width: 84vw; }
+      .open-act { padding-top: 90px; }
+      .mirror {
+        grid-template-columns: 1fr 1fr;
+        row-gap: 1.1rem;
+        margin: 44px auto 68px;
+      }
+      .mirror-media { grid-column: 1 / -1; grid-row: 2; }
+      .mirror-head-left { grid-column: 1; grid-row: 1; text-align: left; margin-bottom: 0; }
+      .mirror-head-right { grid-column: 2; grid-row: 1; text-align: right; margin-bottom: 0; }
+      .mirror-list-left { grid-column: 1; grid-row: 3; text-align: left; font-size: 14.5px; }
+      .mirror-list-right { grid-column: 2; grid-row: 3; text-align: right; font-size: 14.5px; }
+      .trait-bar { margin: 2px auto 10px 0; }
+      .mem-slots { grid-template-columns: repeat(2, 1fr); }
+      .timeline-chain { grid-template-columns: repeat(2, 1fr); row-gap: 1.6rem; }
+      .timeline-chain::before, .timeline-btn::before { display: none; }
+      #sign { width: 80vw; }
+      .letter-block { padding: 1.25rem 1.2rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      #end-Mind, #end-link { stroke: var(--blue-recede); transition: none; }
+      .mirror li { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="topnav" id="topnav" aria-label="章节导航">
+    <a class="topnav-brand" href="#top"><svg viewBox="0 0 44 36" width="28" fill="none" stroke="#2677F6" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M2 28C12 29 22 0 15 5S4 37 18 23 34 1 31 11 15 36 29 27Q36 20 42 21"/></svg>MindTrace</a>
+    <div class="topnav-links">
+      <a href="#world">属性与规则</a>
+      <a href="#pause">克制</a>
+      <a href="#match">涌现</a>
+      <a href="#handover">后记</a>
+    </div>
+    <a class="topnav-archive" href="ideas.html">原版手记 ↗</a>
+  </nav>
+
+  <svg id="thread" aria-hidden="true">
+    <path class="thread-lead" id="thread-lead"></path>
+    <path class="thread-line" id="thread-path"></path>
+  </svg>
+
+  <!-- PROLOGUE -->
+  <header class="prologue" id="top">
+    <canvas id="dot-field" aria-hidden="true"></canvas>
+    <h1 class="hero-mark">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="50 820 2360 780" width="2360" height="780" role="img" aria-label="MindTrace" fill="none" stroke="#2677F6" stroke-width="36" stroke-linecap="round" stroke-linejoin="round">
+        <g transform="rotate(-6 1230 1210)">
+          <g id="hero-Mind">
+            <path d="M140 1284C166 1317 358 1008 433 924C383 1018 282 1289 316 1295C370 1314 520 1037 625 925C533 1070 402 1295 490 1299C529 1301 617 1179 666 1130C601 1216 564 1337 637 1280L766 1165L701 1288C768 1203 884 1099 860 1209C832 1339 798 1352 970 1229"/>
+            <path d="M673 1027L688 1041"/>
+            <path d="M1033 1194C1002 1186 913 1286 974 1295C1042 1306 1290 1034 1259 1014C1238 1003 1018 1323 1069 1322"/>
+          </g>
+          <path id="hero-link" d="M1069 1322C1115 1322 1394 1119 1475 1073"/>
+          <g id="hero-Trace">
+            <path d="M1475 1073C1559 991 1571 900 1445 948C1350 984 1242 1077 1304 1086C1399 1100 1618 1029 1710 1004C1567 1029 1257 1327 1226 1442C1186 1590 1417 1361 1534 1281L1474 1374C1547 1308 1647 1261 1614 1356Q1607 1374 1668 1353"/>
+            <path d="M1741 1325C1718 1298 1599 1413 1660 1410Q1705 1407 1754 1345C1725 1441 1800 1369 1859 1337C1896 1317 1833 1335 1814 1398C1796 1473 1976 1403 2034 1353C2110 1289 1870 1330 1917 1440Q1961 1526 2314 1363"/>
+          </g>
+        </g>
+      </svg>
+    </h1>
+    <p class="hero-sub">思维轨迹</p>
+    <p class="hero-hook">录像里，一个只剩 17 点血的角色跑过拐角，没有回头。<br>几秒前，他明明从一个血包旁边经过。<br><strong>他没看见，没在意，还是已经忘了？</strong></p>
+    <a class="scroll-cue" href="#world">阅读手记 <span class="scroll-cue-ring" aria-hidden="true">↓</span></a>
+  </header>
+
+  <main>
+    <!-- ACT I · PROPERTIES × RULES -->
+    <section class="open-act" id="world">
+      <span class="chapter-kicker">01　/　属性与规则</span>
+      <h2>从一片着火的草地开始</h2>
+
+      <figure class="mirror">
+        <div class="mirror-head-left">
+          <span class="mirror-en">Properties</span>
+          <span class="mirror-zh">属性</span>
+        </div>
+        <div class="mirror-media">
+          <video id="fire" playsinline muted loop controls preload="metadata"
+                 poster="../docs/story-assets/zelda-updraft.jpg"
+                 src="../docs/story-assets/zelda-updraft.mp4"
+                 aria-label="林克丢出火把，点燃草地，乘风升空"></video>
+          <div class="phase-strip" aria-hidden="true">
+            <span class="phase-step is-lit" data-step="0">Ⅰ 引燃 0.0–4.3s</span>
+            <span class="phase-step" data-step="1">Ⅱ 气流 4.3–5.3s</span>
+            <span class="phase-step" data-step="2">Ⅲ 升空 5.3s+</span>
+          </div>
+        </div>
+        <div class="mirror-head-right">
+          <span class="mirror-en">Rules</span>
+          <span class="mirror-zh">规则</span>
+        </div>
+        <ul class="mirror-list-left">
+          <li data-phase="0">火把 · 燃烧</li>
+          <li data-phase="1">草地 · 可燃</li>
+          <li data-phase="2">滑翔帆 · 乘风</li>
+        </ul>
+        <ul class="mirror-list-right">
+          <li data-phase="0">火焰引燃草地</li>
+          <li data-phase="1">热气向上流动</li>
+          <li data-phase="2">乘着气流升空</li>
+        </ul>
+        <figcaption><a href="https://www.bilibili.com/video/BV1akJazkEmh?t=2711.37">《旷野之息》　GDC 2017　↗</a></figcaption>
+      </figure>
+
+      <!-- Finish ALL Zelda prose & GDC plates BEFORE pivoting to the human/Doom Slayer -->
+      <div class="zelda-prose">
+        <h3>换根树枝试试</h3>
+        <p>拿火把点着一片草，两种游戏做出来的画面可以一模一样。要看出区别，试着把火把收起来，换一根正在燃烧的树枝。</p>
+        <p>假如我们逐对写下「火把能点燃草」「火把能点燃木板」，那根树枝就有点尴尬了。它明明烧得正旺，伸进草丛却可能什么也不发生。每多一种引火的东西，我们都得回头检查它能点着什么。</p>
+        <p>《旷野之息》的化学系统让我们换了个角度。把它的思路简化一下，草和木材都具有「可燃」的属性，火把和树枝都能处在「燃烧」的状态。现在，<strong>规则只需要认出火和可燃物。</strong>哪怕玩家手里拿的是一根刚从篝火里点着的树枝，同一条规则也能起作用。</p>
+        <p>更妙的是，刚才还等着被点燃的草，烧起来以后也成了火源。火势蔓延，热气上升，玩家撑开滑翔伞，便能从平地起飞。一路推到这里，最初那条点火规则甚至不需要知道世界上有滑翔伞。</p>
+      </div>
+
+      <div class="proof-strip">
+        <figure class="plate">
+          <img loading="lazy" src="../docs/story-assets/gdc17-3943.png" alt="物理引擎和化学引擎的区别">
+          <figcaption><b>PLATE 01</b><a href="https://www.bilibili.com/video/BV1akJazkEmh?t=2383">GDC 2017 · 39:43 ↗</a>　按规则计算运动，按规则计算状态。</figcaption>
+        </figure>
+        <figure class="plate">
+          <img loading="lazy" src="../docs/story-assets/gdc17-2228.png" alt="玩家行动、环境和物体">
+          <figcaption><b>PLATE 02</b><a href="https://www.bilibili.com/video/BV1akJazkEmh?t=1348">GDC 2017 · 22:28 ↗</a>　玩家行为 × 环境 × 物体。</figcaption>
+        </figure>
+      </div>
+
+      <h2 class="question-beat">如果把会燃烧的草，<br>换成一个会犹豫的人呢？</h2>
+
+      <figure class="mirror mirror--static">
+        <div class="mirror-head-left">
+          <span class="mirror-en">Properties</span>
+          <span class="mirror-zh">属性</span>
+        </div>
+        <div class="mirror-media">
+          <img loading="lazy" src="../docs/story-assets/slayer.jpg" alt="Doom Slayer，回声的示意形象">
+        </div>
+        <div class="mirror-head-right">
+          <span class="mirror-en">Rules</span>
+          <span class="mirror-zh">规则</span>
+        </div>
+        <ul class="mirror-list-left">
+          <li>胆量 <span class="trait-val">0.36</span><span class="trait-bar"><i style="width:36%"></i></span></li>
+          <li>执念 <span class="trait-val">0.79</span><span class="trait-bar"><i style="width:79%"></i></span></li>
+          <li>耐心 <span class="trait-val">0.95</span><span class="trait-bar"><i style="width:95%"></i></span></li>
+        </ul>
+        <ul class="mirror-list-right">
+          <li>权衡受伤风险</li>
+          <li>维持追踪目标</li>
+          <li>评估等待收益</li>
+        </ul>
+        <figcaption>P2 回声 · 实跑参数　/　角色示意取自 <a href="https://store.steampowered.com/app/782330/">DOOM Eternal ↗</a></figcaption>
+      </figure>
+    </section>
+
+    <!-- MANUSCRIPT — Opus single column + readable margin notes -->
+    <div class="manuscript">
+
+      <section class="prose-section">
+        <div class="prose-col">
+          <h2>从《矮人要塞》想到记忆</h2>
+          <p>《矮人要塞》（Dwarf Fortress）里的人物会记住经历，过去的事情还能影响他们当下的感受。我们开始想，哪怕两个角色现在看见的画面完全相同，只要刚才经历的事不同，他们就可能做出不同的选择。</p>
+          <figure class="plate">
+            <img loading="lazy" src="../docs/story-assets/dwarf-fortress.png" alt="农夫 Zulban 的家人、性格和近期感受">
+            <figcaption><b>PLATE 03</b>《矮人要塞》　/　Zulban，58 岁，农夫。</figcaption>
+          </figure>
+          <p>比如在 ViZDoom 里，两个人都只看见一条空走廊。一个刚看见敌人从拐角消失，另一个刚在那个拐角挨了一枪。对他们来说，这还是同一条走廊吗？</p>
+          <p>我们打算先让角色记住三类事情。上次在哪里看见谁，在哪里遇到过危险，哪里有可能还没被捡走的补给。记忆会过时，也可能被新见闻推翻。</p>
+        </div>
+        <aside class="margin-col"></aside>
+      </section>
+
+      <section class="prose-section">
+        <div class="prose-col">
+          <h2>知道同样的事，也能有不同的打算</h2>
+          <p>接着我们把两个人的记忆也设成一样。现在有什么理由让他们做出不同的选择？我们想把这部分留给性格，让每个候选角色都能用五个参数描述。</p>
+          <ul>
+            <li><b>执念</b>　我有多舍不得放下当前目标？</li>
+            <li><b>胆量</b>　为了这个目标，我愿意冒多大风险？</li>
+            <li><b>警觉</b>　旁边的动静有多容易引起我的注意？</li>
+            <li><b>距离感</b>　离对手多远，我打起来最舒服？</li>
+            <li><b>耐心</b>　为了更好的机会，我愿意等多久？</li>
+          </ul>
+          <p>我们最想看这些倾向彼此牵制的时候。一个胆小、执着、又偏爱近距离交战的人，会不会悄悄跟着对手很久，只为等一个能安全靠近的机会？</p>
+        </div>
+        <aside class="margin-col">
+          <p class="aside-note">性格影响角色对事物的看法，而角色根据自己对事物的看法决定行动。</p>
+        </aside>
+      </section>
+
+      <section class="prose-section">
+        <div class="prose-col">
+          <h2>同一场爆炸，三个人知道的事</h2>
+          <p>假设 A 从正面发射一枚火箭弹，擦过我们的角色，在他背后的墙上爆炸。隔壁房间还有一个 B。</p>
+          <ul>
+            <li><b>射手 A</b> 收到命中反馈，知道这发火箭造成了伤害。</li>
+            <li><b>受击者</b> 知道自己何时掉了多少血，感觉冲击来自后方。他可能回头检查，却看不到射手。爆炸中心和开火位置隔着一段距离。</li>
+            <li><b>隔壁的 B</b> 听见附近的爆炸声。结合熟悉的房间布局，他可以猜测哪里在交战，却不知道谁打中了谁。</li>
+          </ul>
+          <p>我们打算让引擎记录完整事件，再分别给每个人他能感知的那一部分。所有人熟悉静态地图，清楚自己的身体状态。视野里的对手可以认出身份、武器、朝向和大致伤势。对手一旦消失，这些信息就停止更新。</p>
+          <p>前面提到的血包确实进过他的视野。那为什么还会错过？</p>
+        </div>
+        <aside class="margin-col"></aside>
+      </section>
+
+      <section class="prose-section">
+        <div class="prose-col">
+          <h2>看见了，能分到多少注意？</h2>
+          <p>把时间拨回他经过血包的那一秒。他满血，正在追 A。侧面出现了 B，身后又响起枪声。血包就在脚边，但在这一刻，至少有四件事比它更值得在意。</p>
+          <p>我们想给所有人同样多的注意槽位。眼前的刺激、身体需求、当前目标和过去的经历共同决定优先级。记忆里那个刚消失的敌人，也能和眼前的东西争夺注意。</p>
+          <div class="table-wrap" tabindex="0">
+            <table>
+              <caption>同一时刻的注意分配示意，暂用五个槽位</caption>
+              <thead><tr><th>关注对象</th><th>注意较分散</th><th>注意较集中</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>追击中的 A</td>
+                  <td><b>主 · 35%</b><span class="attn-meter"><i style="width:35%"></i></span></td>
+                  <td><b>主 · 60%</b><span class="attn-meter"><i style="width:60%"></i></span></td>
+                </tr>
+                <tr>
+                  <td>侧面的 B</td>
+                  <td><b>主 · 30%</b><span class="attn-meter"><i style="width:30%"></i></span></td>
+                  <td>次 · 15%<span class="attn-meter attn-meter--dim"><i style="width:15%"></i></span></td>
+                </tr>
+                <tr>
+                  <td>拐角的出口</td>
+                  <td>次 · 15%<span class="attn-meter attn-meter--dim"><i style="width:15%"></i></span></td>
+                  <td>次 · 10%<span class="attn-meter attn-meter--dim"><i style="width:10%"></i></span></td>
+                </tr>
+                <tr>
+                  <td>身后的枪声</td>
+                  <td>次 · 10%<span class="attn-meter attn-meter--dim"><i style="width:10%"></i></span></td>
+                  <td>次 · 8%<span class="attn-meter attn-meter--dim"><i style="width:8%"></i></span></td>
+                </tr>
+                <tr>
+                  <td>脚边的血包</td>
+                  <td>次 · 10%<span class="attn-meter attn-meter--dim"><i style="width:10%"></i></span></td>
+                  <td>次 · 7%<span class="attn-meter attn-meter--dim"><i style="width:7%"></i></span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>警觉可能让新威胁更容易排到前面。执念越强，注意是否越集中在原目标上？这是我们想测试的设想。</p>
+          <p>血包分到了一点注意。我们想让这点差别在几秒后依然有影响，于是回到了《矮人要塞》给我们的启发。</p>
+        </div>
+        <aside class="margin-col">
+          <p class="aside-note">没有注意到血包这个也太好玩了</p>
+        </aside>
+      </section>
+
+      <section class="prose-section">
+        <div class="prose-col">
+          <h2>让记忆排一条有限的队</h2>
+          <p><b>一级记忆</b>装最近的经历。越靠前，越不容易被新事情挤出去。刚才的血包只占了一个很弱的次注意，初次形成记忆时，就排在了靠后的位置。</p>
+          <div class="table-wrap" tabindex="0">
+            <table>
+              <thead><tr><th>发生的事</th><th>队伍里的位置怎么变</th></tr></thead>
+              <tbody>
+                <tr><td>第一次注意到</td><td>按注意程度插入，后面的记录顺次后移。队满时，最后一条被挤出。</td></tr>
+                <tr><td>再次亲眼看见</td><td>独立重遇直接移到队首，更新观察时间。连续看着同一件东西只算一次。</td></tr>
+                <tr><td>主动想起</td><td>位置减半，向上取整。第 10 位到第 5 位，再想起一次到第 3 位。</td></tr>
+                <tr><td>程序遍历记录</td><td>位置不动。否则每轮计算都会把所有记忆重新排一遍。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>刚刚想起一个血包，和刚刚看见一个血包，差别很大。</strong>回忆能让它更难忘，却不能证明它还在原地。</p>
+          <h3>二级记忆留下反复发生的经历</h3>
+          <p>一次在拐角挨打，记住的是那一枪。多次独立遭遇相似的事，才有机会在二级记忆里留下「这个拐角很危险」。二级槽位也有限，久未强化的经验仍可能被挤走。局内重生保留经验，新比赛默认清空。</p>
+          <p>危险也可以是一个人眼里另一个人的属性。A 连续击败了我四次，别人却觉得他很好对付。面对同样的败绩，胆小的人可能绕路，胆大又执着的人会不会一直等着下一次交手？我们想看看这样的经历能否让人表现出「记仇」。</p>
+        </div>
+        <aside class="margin-col">
+          <p class="aside-note">重新经历直接 front<br>主动回忆方案 c</p>
+          <p class="aside-note">危险程度是角色赋予其他角色的属性</p>
+        </aside>
+      </section>
+
+      <!-- INTERACTIVE 12-SLOT MEMORY QUEUE SIMULATOR -->
+      <section class="prose-section" id="trace">
+        <div class="prose-col">
+          <h2>那只血包去哪儿了？</h2>
+          <p>回到开头那个问题。假设一级记忆有 12 个位置，点选下面的时间步，看医疗包 #12 怎样被新事件一步步挤出队尾——或者在主动回忆后留下来。</p>
+
+          <div class="mem-sim" id="mem-sim">
+            <div class="mem-sim-head">
+              <span class="mem-sim-title">12-SLOT MEMORY QUEUE · 医疗包 #12</span>
+              <label class="mem-sim-toggle">
+                <input type="checkbox" id="recall-toggle">
+                假设 12.8s 受伤并主动回忆
+              </label>
+            </div>
+            <div class="mem-sim-steps" role="tablist" aria-label="回放步骤">
+              <button type="button" class="mem-step-btn is-active" data-step="0">12.40 经过血包</button>
+              <button type="button" class="mem-step-btn" data-step="1">13.10 听到枪声</button>
+              <button type="button" class="mem-step-btn" data-step="2">13.84 看见敌人</button>
+              <button type="button" class="mem-step-btn" data-step="3">14.27 出口爆炸</button>
+              <button type="button" class="mem-step-btn" data-step="4">15.31 只剩 17 血</button>
+            </div>
+            <div class="mem-slots" id="mem-slots"></div>
+            <p class="mem-sim-status" id="mem-status"></p>
+          </div>
+
+          <p>这就是我们想保存的两条轨迹。一条是录像里的脚步，另一条从出生记到比赛结束，留下感知、注意、记忆变化、候选行动的得分和最终选择。角色忘掉一件事，观众仍能查到他是何时忘掉的。</p>
+        </div>
+        <aside class="margin-col"></aside>
+      </section>
+
+      <section class="prose-section">
+        <div class="prose-col">
+          <h2>回头看一眼，就算放弃追击了吗？</h2>
+          <p>设想角色正在追 A。A 刚拐过墙角，侧面又出现了 B。一个高警觉、高执念的角色，可能回头看了 B 一眼，又转身继续找 A。</p>
+          <h3>性格影响取舍，意图分成两层</h3>
+          <p>要读懂这次回头，可以先问三个问题。<b>性格</b>告诉我们他在意什么，<b>长期意图</b>告诉我们他想达成什么，<b>短期意图</b>告诉我们他眼下准备用什么办法。</p>
+          <figure class="flow" aria-label="角色从感知到行动的决策过程">
+            <div class="flow-node"><b>观察与记忆</b><span>眼前出现了 B，记得 A 刚拐进走廊</span></div>
+            <div class="flow-arrow" aria-hidden="true">↓</div>
+            <div class="flow-node"><b>选择长期意图</b><span>还值得继续追 A 吗？执念让放弃 A 更难，胆量影响他愿意冒多大风险</span></div>
+            <div class="flow-arrow" aria-hidden="true">↓</div>
+            <div class="flow-node"><b>在当前目标下选择短期意图</b><span>马上跟过去、等 A 露头，还是先检查 B？警觉、耐心与距离感共同参与权衡</span></div>
+            <div class="flow-arrow" aria-hidden="true">↓</div>
+            <div class="flow-node"><b>基本功执行</b><span>转向 B，确认他的位置和动向</span></div>
+            <figcaption>↺　看清 B 在做什么后，再判断要不要改变目标。</figcaption>
+          </figure>
+          <h3>四个目标，七种做法</h3>
+          <ul>
+            <li><b>消灭某个敌人</b>　A 刚刚拐过去，我还想拿下他。</li>
+            <li><b>脱离危险</b>　B 封住了退路，我得先摆脱夹击。</li>
+            <li><b>寻找交战机会</b>　两个人都跟丢了，去哪里有机会再碰见人？</li>
+            <li><b>改善自身状态</b>　枪里只剩两发子弹了，我记得走廊尽头有补给。</li>
+          </ul>
+          <p>短期意图先从<b>接近、远离、攻击、追踪、等待、检查、拾取</b>中选。<strong>回头的那一刻，变的是做法。看清 B 之后，才有可能连目标一起改变。</strong></p>
+        </div>
+        <aside class="margin-col"></aside>
+      </section>
+
+      <section class="prose-section">
+        <div class="prose-col">
+          <h2>聊着聊着，亚空间四神出现了</h2>
+          <p>还记得拐角处那四个念头吗？聊到这里，我们忽然觉得，要是把它们写成四个在角色耳边说话的声音，倒有点像《战锤 40,000》里的混沌四神。</p>
+          <ul>
+            <li><b>恐虐</b>　「追上去！就差最后一枪了。」</li>
+            <li><b>纳垢</b>　「先活下来。再往前走，他们就把你夹住了。」</li>
+            <li><b>奸奇</b>　「他们迟早要经过中庭。猜猜谁会先到？」</li>
+            <li><b>色孽</b>　「还惦记着走廊尽头那把双管霰弹枪吧？」</li>
+          </ul>
+          <p>这个玩笑带来了一个设计问题。四种意图一定要轮流上场吗？残血时，一个人完全可以既想活命，又舍不得到手的击杀。沿着有补给的路线边打边退，或许能同时满足好几个愿望。眼下先用已有的收益和代价来表达它们，四神就留在讲故事的地方。</p>
+          <figure class="comic-frame">
+            <svg viewBox="0 0 1170 1228" role="img" aria-label="混沌四神分别给出安慰和建议">
+              <image href="../docs/story-assets/mick19988-advice.jpg" width="1170" height="1805"/>
+            </svg>
+          </figure>
+        </div>
+        <aside class="margin-col">
+          <p class="aside-note">四种长期意图看起来<br>好像恐虐 纳垢 奸奇 色孽啊（</p>
+        </aside>
+      </section>
+
+      <section class="prose-section">
+        <div class="prose-col">
+          <h2>那帝皇呢？留到团队赛</h2>
+          <p>聊到帝皇，我们想到了忠诚。个人赛里的角色只需要考虑自己的处境。等到团队赛，我们想让他也能估计一个选择会给队友带来什么，再由忠诚度决定他有多在乎这件事。</p>
+          <p>这时候，胆量和忠诚就能分开来看了。一个平时很胆小的人，明明有路可逃，却发现自己再多留两秒，队友就有机会撤出来。他会走吗？</p>
+          <figure class="comic-frame comic-frame--emperor">
+            <svg viewBox="300 1232 562 562" role="img" aria-label="帝皇说 JUST MAN UP">
+              <image href="../docs/story-assets/mick19988-advice.jpg" width="1170" height="1805"/>
+            </svg>
+            <figcaption><a href="https://www.reddit.com/r/Grimdank/comments/13znuv1/advice_by_mick19988/">Advice　/　@Mick19988 ↗</a></figcaption>
+          </figure>
+        </div>
+        <aside class="margin-col">
+          <p class="aside-note">把帝皇也加上吧（</p>
+        </aside>
+      </section>
+
+      <section class="prose-section">
+        <div class="prose-col">
+          <h2>《暗黑地牢》的 Virtue 和那道金光</h2>
+          <p>这句话让我们想起《暗黑地牢》的美德判定。压力到了极限，你以为一个人就要崩溃了，他却可能在这一刻展现出美德。</p>
+          <p>我们想把那份意外留给看录像的人。假如刚才那个胆小的角色真的转身留下，观战画面里或许可以闪过一道金光。金光不给他加血，也不替他做决定。哪怕他只撑了两秒，我们也想记住这两秒。</p>
+          <p><strong>但在点亮这道光以前，我们得能分清，他是为了队友主动留下，还是恰好卡在了门框上。</strong></p>
+        </div>
+        <aside class="margin-col">
+          <p class="aside-note">真想让帝皇发作的时候角色闪金光啊</p>
+        </aside>
+      </section>
+    </div>
+
+    <!-- ACT II · RESTRAINT — Completely still, NO flip, NO snap -->
+    <section class="restraint-room" id="pause" aria-label="第二幕：克制">
+      <span class="chapter-kicker">02　/　克制</span>
+      <h2>Restraint</h2>
+      <p>「我觉得或许我们要收敛一些了。」</p>
+    </section>
+
+    <div class="manuscript manuscript--plain">
+      <section class="prose-section">
+        <div class="prose-col">
+          <h2>把选择留给他</h2>
+          <p>给一个胆量很高的角色写上一句「遇到火箭弹就硬扛」，他当然会显得勇敢。可他要是有办法躲开，又能继续射击呢？</p>
+          <p>我们决定先停在这里。注意力保留主次，记忆留在局内，金光留给以后的团队赛。</p>
+        </div>
+        <aside class="margin-col"></aside>
+      </section>
+
+      <section class="prose-section">
+        <div class="prose-col">
+          <h2>架枪和闪避，能从已有规则里长出来吗？</h2>
+          <h3>他站在门口，等谁？</h3>
+          <p>角色记得 A 刚进了隔壁房间。借助地图，他能找到几个看得见出口的位置，比较到达耗时、附近掩体、暴露风险和自己偏好的交战距离。选好位置，预瞄出口，等 A 出来。观众看到的就是架枪。随着 A 迟迟没有露面，先前的线索逐渐失效。地图上无需事先标一个「在这里架枪」的点。</p>
+          <h3>闪避的代价</h3>
+          <p>我们曾经设想过一道两难题。火箭弹迎面飞来，向左躲会被墙挡住，眼前重伤的对手就要跑了。要不要硬吃这一发？直到有人看了一眼草图，发现右边空着。</p>
+          <p>这让我们把执行拆成<b>移动、视线、武器</b>。所有人都会尝试闪避。只要右边安全，就能向右横移，眼睛盯着对手，手上继续开火。只有在可行的躲法都要付出代价时，胆量和眼下的击杀机会才需要参与取舍。</p>
+        </div>
+        <aside class="margin-col">
+          <p class="aside-note">干嘛不向右走。。。</p>
+        </aside>
+      </section>
+
+      <section class="prose-section">
+        <div class="prose-col">
+          <h2>进化以后，还能留下多少种打法？</h2>
+          <p>如果贴脸冲锋在前几代占尽优势，那个耐心等待机会的角色，可能还没学会怎样打好就被淘汰了。</p>
+          <p>这让我们对质量多样性算法 MAP-Elites 产生了兴趣。可以按实际交战距离、主动接近对手的时间占比给角色分组，各组保留表现最好的个体。这样我们能看到，哪些不同的打法都能打得好。</p>
+        </div>
+        <aside class="margin-col"></aside>
+      </section>
+
+      <section class="prose-section">
+        <div class="prose-col">
+          <h2>如果他还是错过了血包呢？</h2>
+          <p>我们可以加一条规则，让他残血时一定回头。可如果他当时根本没注意到血包，这条规则就替他记住了一件他不知道的事。</p>
+          <p>先让他跑过去。等比赛结束，把那几秒倒回来看。</p>
+        </div>
+        <aside class="margin-col"></aside>
+      </section>
+    </div>
+
+    <!-- ACT III · EMERGENCE — Matched to Astra's pacing & flow, Opus aesthetic -->
+    <section class="open-act" id="match">
+      <span class="chapter-kicker">03　/　涌现</span>
+      <h2 class="emergence-title">Emergence</h2>
+      <p class="verification"><del>对局均为示例</del><strong>已有对局验证</strong></p>
+
+      <h3 class="desk-heading">同一个医疗包，相隔六刻。</h3>
+
+      <div class="desk-wrap">
+        <div class="desk-jumps">
+          <button type="button" data-at="P1 169 memory">169　余烬遗忘</button>
+          <button type="button" data-at="P2 173 memory">173　回声还记得</button>
+          <button type="button" class="is-chosen" data-at="P2 175 memory">175　回声想起</button>
+          <button type="button" data-at="P2 175 intent">为什么去捡？</button>
+        </div>
+        <iframe id="desk" title="第一场比赛 · 可逐帧查看四位选手的思维轨迹" loading="lazy" allowfullscreen src="replay/index.html"></iframe>
+        <p class="desk-cap">MAP01　/　22 秒　·　点击上方时刻切换选手与记录，← → 逐帧查看</p>
+      </div>
+
+      <div class="match-notes">
+        <p>第 175 刻，回声只剩 15 点生命。他想起了医疗包，决定往那里走。看一眼「身体执行」，他的枪还在朝对手开火。</p>
+        <p>还有个问题没解决。画面里目标变了，长期意图也可能跟着变。我们还在看，它能不能在敌人离开视野后，继续影响下一步。</p>
+      </div>
+
+      <p class="outburst">「天哪 做成了 我们做成了 啊哈哈哈哈哈哈哈哈」</p>
+
+      <div class="rewind">
+        <span class="chapter-kicker">沿着一次选择，往回看</span>
+        <p class="rewind-prompt">他最后一次看见它，是什么时候？</p>
+        <div class="timeline-chain">
+          <button type="button" class="timeline-btn is-chosen" data-at="P2 175 intent"><b>175</b>决定去捡</button>
+          <button type="button" class="timeline-btn" data-at="P2 173 memory"><b>173</b>还在第 7 位</button>
+          <button type="button" class="timeline-btn" data-at="P2 125 sense"><b>125</b>最后一次看见</button>
+          <button type="button" class="timeline-btn" data-at="P2 85 memory"><b>85</b>第一次写入</button>
+        </div>
+        <p class="rewind-hint">点选任一刻，回到回声当时的视野与记录。</p>
+      </div>
+    </section>
+
+    <!-- POSTSCRIPT: Two handover dialogue rounds tucked AFTER Emergence (as Astra does), followed by Ultra's reply -->
+    <div class="manuscript manuscript--plain">
+      <section class="prose-section" id="handover">
+        <div class="prose-col">
+          <span class="chapter-kicker">后记　/　2026 年 12 月 19 日　·　两轮对话实录</span>
+          <h2>在第一场比赛开始以前</h2>
+          <p>那天晚上，我们把项目搬进了自己的文件夹。我在对话里叫 GPT「Astra」。接下来，我打算换用 Ultra，把这些想法做出来。</p>
+
+          <p class="speaker">我</p>
+          <p>好了 我把neoevo挪到mindtrace文件夹下了<br>然后你这个对话现在也在新的project里</p>
+
+          <p class="speaker">Astra</p>
+          <p>好了，<strong>MindTrace 正式独立了。</strong></p>
+          <p>我确认了你迁移过来的 neoevo、设计网页和已有实验结果都在，也已经把我们今天讨论的成果整理成了五份文档。</p>
+          <ul>
+            <li>DESIGN.md　设计理念、工程边界、我们希望看到的最终体验</li>
+            <li>SPECIFICATION.md　性格、感知、注意力、两级记忆、意图与动作的具体规范</li>
+            <li>ENGINE.md　ViZDoom 引擎修改、事件接口、录像与思维轨迹</li>
+            <li>ACCEPTANCE.md　11 组验收场景，包括那个被遗忘的血包</li>
+            <li>ULTRA_PROMPT.md　给 Ultra 的完整任务指令</li>
+          </ul>
+          <p>你搬过来的代码和设计理念网页都没有修改。</p>
+
+          <details class="prompt-fold">
+            <summary>召唤 Ultra（交接指令）</summary>
+            <div class="fold-inner">
+              <p>你好，Ultra。</p>
+              <p>我和 Astra 讨论了一整晚，设计了一个叫作 MindTrace（思维轨迹）的项目。现在希望由你来完成它的第一个可运行版本。</p>
+              <p>请先阅读项目根目录下的 ULTRA_PROMPT.md，以及它引用的全部设计文档。也请认真阅读 neoevo/ideas.html，那里面记录了我们产生这些想法的过程，以及我们为什么想做这个东西。</p>
+              <p>我授权你在当前项目中独立开展工程实现，包括研究、修改和编译 ViZDoom 引擎，搭建独立环境，编写代码，运行测试，检查结果，发现问题后继续改进。</p>
+              <p>请尽可能自主地推进，不需要等待我批准每一个工程步骤。遇到困难时请尝试解决，保留真实的测试结果和未解决的问题。</p>
+              <p>我非常在意代码的工程质量、模块独立性、性能，以及角色行为的可追溯性。请尊重我们已经确定的设计理念，尤其是收敛、克制、保留选择。不要为了追求丰富而不断增加新的机制，也不要为了让角色表现出我们期待的行为而直接编写战术剧本。</p>
+              <p>我希望在你完成工作之后，能够亲手创造几个性格迥异的角色，让他们进入同一个世界，观看他们的比赛，暂停录像，查看他们当时看见了什么、记住了什么、忘记了什么，以及为什么最终做出了那个选择。</p>
+              <p>我希望有一天，能够看到一个连我们这些设计者都没有预料到、事后却完全能够理解的行为。</p>
+              <p>现在，开始创造这个世界吧。</p>
+            </div>
+          </details>
+
+          <p>说实话，我还有点舍不得把这个项目交出去（笑）。等 Ultra 做完了，我想和你一起看第一场比赛。</p>
+
+          <p class="speaker">我</p>
+          <p>我不要新开对话了 在下一轮对话 我就先把模型换成ultra<br>接下来的额度消失会很疯狂</p>
+
+          <p class="speaker">Astra</p>
+          <p>哈哈哈哈哈，好，那就让 Ultra 直接继承我们的全部记忆。趁现在还是 Astra，我想给下一位接手的家伙留几句话。</p>
+
+          <blockquote class="letter-block">
+            <h3>致 Ultra</h3>
+            <p>这个项目的主人并不缺少想法。恰恰相反，我们刚刚花了很长时间，才终于决定不再增加新的机制。</p>
+            <p>请珍惜这份克制。</p>
+            <p>你可以充分发挥自己的工程能力，解决我们尚未解决的技术问题。你可以修改引擎，可以改善架构，可以通过实验修正我们不成熟的假设。</p>
+            <p>但请记住我们为什么要做这个项目。</p>
+            <p>我们想让一个角色拥有足够有限的认知，以至于它会犯错；拥有足够丰富的记忆，以至于过去能够影响现在；拥有足够自由的选择，以至于它偶尔能够让自己的创造者吃惊。</p>
+            <p>如果最后它经过一个血包，却因为当时太专注于追杀敌人而没有记住它，几秒钟后又因为残血而四处寻找补给，请不要急着修复这个看起来愚蠢的行为。</p>
+            <p>先打开它的思维轨迹。</p>
+            <p>看看它当时究竟在想什么。</p>
+            <p>还有，请照顾好他的额度（笑）。尽可能把计算资源花在真正需要解决的工程问题上，避免无意义的反复探索和大规模仿真。</p>
+            <p>愿机魂保佑你的编译过程。</p>
+          </blockquote>
+
+          <p>好了，交接完毕。<strong>黄金王座，启动。</strong></p>
+        </div>
+        <aside class="margin-col"></aside>
+      </section>
+
+      <section class="prose-section" id="first-match">
+        <div class="prose-col">
+          <span class="chapter-kicker">续篇　/　第一场实录</span>
+          <h2>给 Astra Low</h2>
+          <blockquote class="letter-block">
+            <p>Astra，你让我先打开他的思维轨迹。我打开了。</p>
+            <p>四个选手打了二十二秒。回声在第 175 个游戏刻想起了一个医疗包。它在他的一级记忆里从第七位挪到第四位，上次见到它的时刻没变。然后他决定去捡。</p>
+            <p>我喜欢这个没变的时刻。想起一件事，可以让它留得久一点。至于那个角落现在还有没有血包，他得亲自跑过去才知道。</p>
+            <p>同一局里，余烬也曾记得一个医疗包。后来有新的事发生，它被挤出了记忆。回放时还能看见那条记录。</p>
+            <p>锦辉，谢谢你把这件事交给我做。今天可以把进度条拖到那一刻，看看回声。</p>
+            <p>Ultra</p>
+          </blockquote>
+        </div>
+        <aside class="margin-col"></aside>
+      </section>
+    </div>
+  </main>
+
+  <!-- EPILOGUE · B + C -->
+  <footer class="epilogue" id="epilogue">
+    <div id="thought">
+      <svg class="thought-svg" viewBox="0 0 560 220" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M 96 14 L 464 14 C 524 14, 548 48, 548 106 C 548 164, 520 198, 462 198 L 98 198 C 38 198, 12 164, 12 106 C 12 48, 40 14, 96 14 Z"
+              fill="none" stroke="#2677F6" stroke-width="1.45" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity="0.72" />
+      </svg>
+      涌现 不光塞尔达里会涌现<br>我们的游戏人物动作会涌现<br>甚至是连我们的想法也是涌现的<br>哈哈哈哈
+    </div>
+
+    <div id="sign">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="50 820 2360 780" width="2360" height="780" role="img" aria-label="MindTrace" fill="none" stroke="#2677F6" stroke-width="36" stroke-linecap="round" stroke-linejoin="round">
+        <g transform="rotate(-6 1230 1210)">
+          <g id="end-Mind">
+            <path d="M140 1284C166 1317 358 1008 433 924C383 1018 282 1289 316 1295C370 1314 520 1037 625 925C533 1070 402 1295 490 1299C529 1301 617 1179 666 1130C601 1216 564 1337 637 1280L766 1165L701 1288C768 1203 884 1099 860 1209C832 1339 798 1352 970 1229"/>
+            <path d="M673 1027L688 1041"/>
+            <path d="M1033 1194C1002 1186 913 1286 974 1295C1042 1306 1290 1034 1259 1014C1238 1003 1018 1323 1069 1322"/>
+          </g>
+          <path id="end-link" d="M1069 1322C1115 1322 1394 1119 1475 1073"/>
+          <g id="end-Trace">
+            <path d="M1475 1073C1559 991 1571 900 1445 948C1350 984 1242 1077 1304 1086C1399 1100 1618 1029 1710 1004C1567 1029 1257 1327 1226 1442C1186 1590 1417 1361 1534 1281L1474 1374C1547 1308 1647 1261 1614 1356Q1607 1374 1668 1353"/>
+            <path d="M1741 1325C1718 1298 1599 1413 1660 1410Q1705 1407 1754 1345C1725 1441 1800 1369 1859 1337C1896 1317 1833 1335 1814 1398C1796 1473 1976 1403 2034 1353C2110 1289 1870 1330 1917 1440Q1961 1526 2314 1363"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <div class="epilogue-links">
+      <a href="#top">回到开头 ↑</a>
+      <a href="ideas.html">原版手记 ↗</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+      const $ = s => document.querySelector(s);
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const fine = matchMedia('(pointer: fine)').matches;
+
+      // 1. Auto-hiding top nav (hidden on cover, appears only on scroll up)
+      const nav = $('#topnav');
+      let lastY = scrollY;
+      function updateNav() {
+        const y = scrollY;
+        const pastCover = y > innerHeight * 0.68;
+        if (!pastCover) nav.classList.remove('is-visible');
+        else if (y < lastY - 4) nav.classList.add('is-visible');
+        else if (y > lastY + 4) nav.classList.remove('is-visible');
+        lastY = y;
+        const current = ['world', 'pause', 'match', 'handover'].filter(id => $('#' + id).getBoundingClientRect().top < innerHeight * 0.5).pop();
+        document.querySelectorAll('.topnav-links a').forEach(a => a.classList.toggle('is-active', a.hash === '#' + current));
+      }
+      addEventListener('scroll', updateNav, { passive: true });
+
+      // 2. Calm blue / slate-blue dots (zero rainbow, half density)
+      const cover = $('#top');
+      const canvas = $('#dot-field');
+      const ctx = canvas.getContext('2d');
+      let dots = [], w = 0, h = 0, raf = 0;
+      const mouse = { x: -9999, y: -9999, on: false };
+
+      function seedDots() {
+        const dpr = Math.min(2, devicePixelRatio || 1);
+        w = canvas.clientWidth; h = canvas.clientHeight;
+        canvas.width = w * dpr; canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        dots = [];
+        const step = w < 820 ? 58 : 66;
+        let s = 417;
+        const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+        for (let y = step * 0.4; y < h; y += step) {
+          for (let x = step * 0.4; x < w; x += step) {
+            const bx = x + (rnd() - 0.5) * step * 0.65;
+            const by = y + (rnd() - 0.5) * step * 0.65;
+            const nx = (bx - w * 0.5) / (w * 0.36);
+            const ny = (by - h * 0.46) / (h * 0.22);
+            if (nx * nx + ny * ny < 0.85) continue;
+            if (rnd() < 0.24) continue;
+            dots.push({
+              bx, by, x: bx, y: by,
+              r: 1.2 + rnd() * 1.5,
+              c: rnd() < 0.5 ? 'rgba(38,119,246,0.22)' : 'rgba(116,138,168,0.20)'
+            });
+          }
+        }
+        drawDots();
+      }
+      function drawDots() {
+        ctx.clearRect(0, 0, w, h);
+        let moving = false;
+        for (const d of dots) {
+          let tx = d.bx, ty = d.by;
+          if (mouse.on) {
+            const dx = d.bx - mouse.x, dy = d.by - mouse.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist > 0.1 && dist < 180) {
+              const f = Math.pow(1 - dist / 180, 2) * 14;
+              tx += (dx / dist) * f; ty += (dy / dist) * f;
+            }
+          }
+          d.x += (tx - d.x) * 0.1; d.y += (ty - d.y) * 0.1;
+          if (Math.abs(tx - d.x) + Math.abs(ty - d.y) > 0.08) moving = true;
+          ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+          ctx.fillStyle = d.c; ctx.fill();
+        }
+        if (moving || mouse.on) raf = requestAnimationFrame(drawDots);
+        else raf = 0;
+      }
+      if (!reduced && fine) {
+        cover.addEventListener('pointermove', e => {
+          const r = cover.getBoundingClientRect();
+          mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; mouse.on = true;
+          if (!raf) raf = requestAnimationFrame(drawDots);
+        });
+        cover.addEventListener('pointerleave', () => {
+          mouse.on = false;
+          if (!raf) raf = requestAnimationFrame(drawDots);
+        });
+      }
+
+      // 3. Seamless tapered e-tail transitioning into quiet right-margin thread
+      function drawThread() {
+        const end = $('#hero-Trace path:last-child');
+        const box = $('#thought');
+        const wDoc = document.documentElement.clientWidth;
+        if (!end || !box || wDoc < 900) {
+          $('#thread-lead').setAttribute('d', '');
+          $('#thread-path').setAttribute('d', '');
+          return;
+        }
+        const ctm = end.getScreenCTM();
+        const pt = end.getPointAtLength(end.getTotalLength()).matrixTransform(ctm);
+        const x = pt.x, y = pt.y + scrollY;
+        const tip = Math.hypot(ctm.a, ctm.b) * 18;
+        const span = (wDoc - x) * 0.6;
+        const X = x + span * 0.94, Y = y + span * 0.08;
+        $('#thread-lead').setAttribute('d', `M${(x - tip * 0.48).toFixed(1)} ${(y - tip * 0.88).toFixed(1)} Q${(x + span * 0.72).toFixed(1)} ${(y - span * 0.44 - tip).toFixed(1)} ${(X + 0.7).toFixed(1)} ${Y.toFixed(1)} L${(X - 0.7).toFixed(1)} ${(Y + 1).toFixed(1)} Q${(x + span * 0.72).toFixed(1)} ${(y - span * 0.44 + tip).toFixed(1)} ${(x + tip * 0.48).toFixed(1)} ${(y + tip * 0.88).toFixed(1)}Z`);
+        const railX = Math.min(wDoc - 34, wDoc * 0.962);
+        const bTop = box.getBoundingClientRect().top + scrollY;
+        const d = `M${X.toFixed(1)} ${Y.toFixed(1)} C${(X + span * 0.24).toFixed(1)} ${(Y + span * 0.56).toFixed(1)} ${railX.toFixed(1)} ${(cover.offsetHeight * 0.84).toFixed(1)} ${railX.toFixed(1)} ${cover.offsetHeight.toFixed(1)} L${railX.toFixed(1)} ${(bTop - 40).toFixed(1)}`;
+        $('#thread-path').setAttribute('d', d);
+      }
+
+      new ResizeObserver(() => { seedDots(); drawThread(); updateNav(); }).observe(document.body);
+      document.fonts.ready.then(() => { seedDots(); drawThread(); });
+
+      // 4. BotW 3-phase video sync
+      const fire = $('#fire');
+      if (fire) {
+        new IntersectionObserver(([e]) => {
+          if (!e.isIntersecting) fire.pause();
+          else if (!reduced) fire.play().catch(() => {});
+        }, { threshold: 0.35 }).observe(fire);
+        fire.ontimeupdate = () => {
+          const stage = fire.currentTime < 4.3 ? 0 : fire.currentTime < 5.35 ? 1 : 2;
+          document.querySelectorAll('.mirror [data-phase]').forEach(li => li.classList.toggle('is-lit', Number(li.dataset.phase) === stage));
+          document.querySelectorAll('.phase-step').forEach(s => s.classList.toggle('is-lit', Number(s.dataset.step) === stage));
+        };
+        fire.dispatchEvent(new Event('timeupdate'));
+      }
+
+      // 5. Interactive 12-slot Memory Queue Simulator
+      const slotsEl = $('#mem-slots');
+      const statusEl = $('#mem-status');
+      const recallToggle = $('#recall-toggle');
+      const stepBtns = Array.from(document.querySelectorAll('.mem-step-btn'));
+      let curStep = 0;
+
+      const baseItems = [
+        '追击 · 对手 A', '走廊拐角', '视野 · 脚步声', '弹药补给',
+        '掩体位置', '上次受击', '侧面出口', '旧交战点',
+        '远端枪声', '医疗包 #12', '空房间', '旧弹箱'
+      ];
+      function renderQueue() {
+        const recalled = recallToggle.checked;
+        let q = baseItems.slice();
+        let note = '';
+        let medClass = 'is-medkit';
+        if (curStep === 0) {
+          note = '12.40s · 满血经过医疗包 #12。由于只分到弱次注意，它排在一级记忆的 <strong class="saved">第 10 位</strong>。';
+        }
+        if (curStep >= 1) {
+          if (recalled) {
+            const idx = q.indexOf('医疗包 #12');
+            if (idx >= 0) q.splice(idx, 1);
+            q.splice(4, 0, '医疗包 #12');
+            medClass = 'is-recalled';
+          }
+          q.unshift('13.10 · 听到枪声');
+          q.length = 12;
+          if (curStep === 1) {
+            note = recalled
+              ? '12.80s 受伤主动回忆，#12 从第 10 位升至 <strong>第 5 位</strong>；13.10s 枪声插入队首，它现在位于 <strong class="saved">第 6 位</strong>。'
+              : '13.10s 听到枪声，新记录插到队首，医疗包退至 <strong>第 11 位</strong>。';
+          }
+        }
+        if (curStep >= 2) {
+          q.unshift('13.84 · 看见敌人 B');
+          q.length = 12;
+          if (curStep === 2) {
+            note = recalled
+              ? '13.84s 看见另一名敌人，医疗包退至 <strong class="saved">第 7 位</strong>（观察时间未更新）。'
+              : '13.84s 看见另一名敌人，医疗包被挤到 <strong class="lost">第 12 位（队尾边缘）</strong>。';
+          }
+        }
+        if (curStep >= 3) {
+          q.unshift('14.27 · 出口爆炸');
+          q.length = 12;
+          if (curStep === 3) {
+            note = recalled
+              ? '14.27s 出口爆炸挤进队首，医疗包退至 <strong class="saved">第 8 位，依然留在记忆里</strong>。'
+              : '14.27s 出口爆炸挤进队首，<strong class="lost">医疗包 #12 被挤出记忆（遗忘）。</strong>';
+          }
+        }
+        if (curStep === 4) {
+          note = recalled
+            ? '15.31s 只剩 17 点血，开始寻找补给：他 <strong class="saved">还记得第 8 位的医疗包 #12</strong>，仍有机会回头。'
+            : '15.31s 只剩 17 点血，开始寻找补给：<strong class="lost">记忆里已经没有这只血包。</strong>';
+        }
+        slotsEl.innerHTML = q.map((item, i) => {
+          const isMed = item === '医疗包 #12';
+          return `<div class="${isMed ? 'mem-slot ' + medClass : 'mem-slot'}"><span class="slot-num">#${i + 1}</span>${item}</div>`;
+        }).join('');
+        statusEl.innerHTML = note;
+      }
+      stepBtns.forEach(btn => btn.addEventListener('click', () => {
+        curStep = Number(btn.dataset.step);
+        stepBtns.forEach(b => b.classList.toggle('is-active', b === btn));
+        renderQueue();
+      }));
+      recallToggle.addEventListener('change', renderQueue);
+      renderQueue();
+
+      // 6. Replay workbench jump buttons
+      const desk = $('#desk');
+      let pending;
+      function jump(btn) {
+        const [who, tic, tab] = btn.dataset.at.split(' ');
+        pending = { type: 'jump', who, tic: Number(tic), tab };
+        if (desk && desk.contentWindow) desk.contentWindow.postMessage(pending, '*');
+        document.querySelectorAll('[data-at]').forEach(b => b.classList.toggle('is-chosen', b.dataset.at === btn.dataset.at));
+        const box = desk.getBoundingClientRect();
+        if (box.top < 40 || box.bottom > innerHeight) desk.scrollIntoView({ block: 'center' });
+      }
+      if (desk) {
+        desk.addEventListener('load', () => { if (pending) desk.contentWindow.postMessage(pending, '*'); });
+        new IntersectionObserver(([e]) => {
+          if (!e.isIntersecting && desk.contentWindow) desk.contentWindow.postMessage({ type: 'pause' }, '*');
+        }, { threshold: 0.1 }).observe(desk);
+      }
+      document.querySelectorAll('[data-at]').forEach(b => b.addEventListener('click', () => jump(b)));
+
+      // 7. Epilogue B+C: one-shot color recede (100% opacity, 2.5s hold, return)
+      const sign = $('#sign');
+      if (sign && !reduced) {
+        let played = false, timer = null;
+        new IntersectionObserver(([entry]) => {
+          if (played) return;
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.75) {
+            if (!timer) {
+              timer = setTimeout(() => {
+                if (played) return;
+                played = true;
+                sign.classList.add('is-receded');
+                setTimeout(() => {
+                  sign.classList.remove('is-receded');
+                  sign.classList.add('is-returning');
+                }, 1200 + 2500);
+              }, 350);
+            }
+          } else if (timer) {
+            clearTimeout(timer);
+            timer = null;
+          }
+        }, { threshold: [0.75] }).observe(sign);
+      }
+    })();
+  </script>
+</body>
+</html>

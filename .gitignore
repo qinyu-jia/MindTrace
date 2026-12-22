@@ -1,0 +1,44 @@
+# Python / Virtualenv / Cache
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Raw match recordings & archives (too large for Git)
+matches/
+publish/
+
+# Engine build artifacts & third-party game resources
+engine/.linux/
+engine/.pipcache/
+engine/build/
+engine/bin/
+engine/deps/
+engine/wheels/
+engine/ViZDoom-*/
+engine/*.tgz
+engine/*.log
+_vizdoom*
+*.wad
+*.iwad
+*.pwad
+*.pk3
+experiments/hub100/source/vizdoom-v2
+
+# Large media & runtime scratch files
+*.mp4
+*.webm
+*.avi
+*.log
+*.err
+*.lock
+experiments/v3-live/staging/
+experiments/v3-live/report/episodes.csv
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

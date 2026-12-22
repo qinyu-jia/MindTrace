@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff">
+<title>MindTrace · 思维轨迹</title>
+<link rel="stylesheet" href="/ui.css">
+<link rel="icon" href="/mark.svg">
+</head>
+<body>
+<header>
+ <div class="shell">
+  <div class="brand"><img src="/wordmark.svg" width="164" alt="MindTrace"><span>思维轨迹</span></div>
+  <nav><button id="archive"><i data-icon="archive"></i>对局档案</button>
+   <a target="_blank" rel="noopener" href="/ideas">设计手记<i data-icon="external"></i></a>
+   <button id="help" class="icon" title="快捷键与帮助 (?)" aria-label="快捷键与帮助"><i data-icon="keyboard"></i></button>
+   <button class="cta openSetup"><i data-icon="plus"></i>新建对局</button>
+  </nav>
+ </div>
+</header>
+<main class="shell">
+ <div id="busy" class="notice" hidden><i class="busy"></i><span id="jobText"></span><progress max="1" value="0"></progress></div>
+ <div id="splash"><i class="busy"></i>读取本地档案</div>
+ <div id="workspace" hidden>
+  <svg id="thread" aria-hidden="true"><path/></svg>
+  <section class="match">
+   <div class="maptitle"><span id="mapID"></span><h1 id="mapName"></h1></div>
+   <div id="subtitle"></div>
+   <button class="icon" id="share" aria-label="复制此刻链接" title="复制此刻链接"><i data-icon="share"></i></button><button id="rematch" title="带入当前对局的全部参数"><i data-icon="copy"></i>沿用配置</button>
+  </section>
+  <div class="columns">
+   <section id="player" class="panel" aria-label="比赛回放">
+    <div class="playhead"><div id="roster"></div>
+     <div id="view" class="segmented"><button data-view="pov" title="第一视角"><i data-icon="eye"></i><span>第一视角</span></button>
+      <button data-view="mind" title="认知地图"><i data-icon="memory"></i><span>认知地图</span></button>
+      <button data-view="map" title="观战地图"><i data-icon="map"></i><span>观战地图</span></button></div>
+    </div>
+    <div id="stage">
+     <div id="slate"></div>
+     <button id="compare" aria-pressed="false" title="小窗对照"><i data-icon="compare"></i><span>对照</span></button>
+     <canvas id="inset" aria-label="对照小窗" hidden></canvas>
+     <canvas id="footage" aria-label="第一人称逐帧实录"></canvas>
+     <canvas id="arena" aria-label="俯视地图" hidden></canvas>
+     <div id="loading" hidden></div>
+     <div id="hud"></div>
+    </div>
+    <div id="transport">
+     <div id="timeline">
+      <canvas id="events"></canvas>
+      <input type="range" id="scrub" disabled min="0" max="1000" value="0" aria-label="对局时间">
+      <div id="hoverLabel" hidden></div>
+     </div>
+     <div class="controls">
+      <button class="icon" id="prev" title="上一帧 (←)" aria-label="上一帧"><i data-icon="prev"></i></button>
+      <button id="play" class="icon cta" title="播放 (空格)" aria-label="播放"><i data-icon="play"></i></button>
+      <button class="icon" id="next" title="下一帧 (→)" aria-label="下一帧"><i data-icon="next"></i></button>
+      <span id="clock"></span>
+      <select id="rate" aria-label="回放速度" title="回放速度"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1.0×</option><option value="1.5">1.5×</option><option value="2">2.0×</option></select>
+      <button class="icon" id="full" title="全屏 (F)" aria-label="切换全屏"><i data-icon="full"></i></button>
+     </div>
+    </div>
+   </section>
+   <aside class="panel" id="inspector" aria-label="思维轨迹">
+    <div id="subject"></div>
+    <button class="link" id="backtrack" hidden></button>
+    <div id="tabs">
+     <button data-tab="intent">选择</button>
+     <button data-tab="mind">心智</button>
+     <button data-tab="sense">感知</button>
+     <button data-tab="memory">记忆</button>
+     <button data-tab="history">时间线</button>
+    </div>
+    <section tabindex="0" id="readout"></section>
+   </aside>
+  </div>
+  <footer><span id="signal"></span><span id="source"></span></footer>
+ </div>
+</main>
+<dialog id="popup">
+ <div class="modalhead"><h2></h2><button class="icon" aria-label="关闭" id="close"><i data-icon="x"></i></button></div>
+ <div id="sheet"></div>
+</dialog>
+<div id="message" role="status" hidden></div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

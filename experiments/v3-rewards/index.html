@@ -1,0 +1,50 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MindTrace · 一次追求</title>
+<style>
+*{box-sizing:border-box}body{max-width:1010px;padding:5vw 24px;margin:auto;font:16px/1.72 system-ui;color:#182d47;font-variant-numeric:tabular-nums}
+h1{font-size:clamp(30px,5vw,52px);margin:12px 0}small,a,b{color:#195dc0}p{max-width:740px}button,select{font:inherit;border:1px solid #cfdbeb;background:white;color:inherit;padding:6px 12px;border-radius:10px;margin:4px 3px;cursor:pointer}button[aria-pressed=true]{color:white;background:#195dc0}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:28px;margin:26px 0}article{background:#f4f8ff;padding:20px;border-radius:17px}
+label{display:block;margin:10px 0}input[type=range]{width:100%;accent-color:#195dc0}output{float:right;font-weight:bold}svg{width:100%;display:block}h2{margin-top:42px}td,th{padding:9px;border-bottom:1px solid #dbe5f1;text-align:right}td:first-child,th:first-child{text-align:left}table{border-collapse:collapse;width:100%}footer{margin-top:48px}strong{font-size:25px}
+</style>
+<small>MINDTRACE　 /　 V3　 ·　 合成实验 04</small>
+<h1>同一次追杀，谁会更想再来一次？</h1>
+<p>选择一段假想经历，改变追求前的欲望。图中横轴为原有欲望，纵轴为本次评价。零线上方表示增强，下方表示减弱。评价的符号由输入决定，实际更新还会受边界限制。</p>
+<div id="presets"></div>
+<section><div>
+<select aria-label="回报曲线" id="curve"><option>平方回报</option><option>线性回报</option></select>
+<select aria-label="额外强化" id="mode"><option>乘法强化</option><option>加法强化</option></select>
+<label><input type="checkbox" id="kill"> 亲手击杀</label><div id="controls"></div></div>
+<article aria-live="polite"><small>当前评价 S</small><br><strong id="score"></strong>
+<svg viewBox="0 0 340 206"><path d="M26 14V190 M26 102H322" stroke="#97a9bf" fill="none"/>
+<g font-size="11" fill="#647896"><text x="4" y="20">+</text><text x="4" y="106">0</text><text x="4" y="188">−</text><text x="25" y="204">0%</text><text x="154" y="204">50%</text><text x="288" y="204">100%</text></g>
+<path id="line" stroke="#195dc0" stroke-width="3" fill="none"/><circle id="point" fill="#d8731e" r="5"/></svg>
+<div id="parts"></div><p id="threshold"></p><small>步长固定 0.003。纵轴固定 ±2。正面倍率只用于量纲对照。</small></article></section>
+<h2>100 场看到的分化能延续吗？</h2>
+<p>平方 × 乘法，15% 起点，步长 0.003。每场假定三次评价，顺序重复 A 到 F。只调整正面倍率，其他输入不变。</p>
+<table><tr><th>正面倍率</th><th>100 场</th><th>400 场</th></tr>
+<tr><td>0.25</td><td>0%</td><td>0%</td></tr><tr><td>0.50</td><td>19.80%</td><td>56.99%</td></tr>
+<tr><td>1 / 1.8</td><td>25.59%</td><td>100%</td></tr><tr><td>1.00</td><td>71.83%</td><td>100%</td></tr></table>
+<p>这组刻意重复的经历只检验公式。它没有模拟角色下一次是否还愿意追杀，也不能据此估计真实比赛中产生极端偏好的概率。</p>
+<footer><a href="README.md">研究记录</a>　<a href="cases.csv">场景明细</a>　<a href="scale.csv">量纲对照</a>　<a href="../v3-dynamics/index.html">上一轮实验</a></footer>
+<script>
+const el=id=>document.getElementById(id);
+const cases=[['A 随手击杀',.05,1,.1,.2,.02],['B 绝境反杀',.65,1,.8,.1,.15],['C 主动狩猎',1,1,.9,.9,.2],['D 惨胜',1,1,.9,.9,1],['E 差一点',.95,0,.9,.9,.35],['F 出门阵亡',0,0,.1,.9,.9]];
+const names=['当前欲望 D','个人进展 p','努力 E','意图参与 I','代价 C','正面倍率'];
+el('controls').innerHTML=names.map((n,j)=>'<label>'+n+'<output id="v'+j+'"></output><input id="x'+j+'" type="range" min="0" max="1" step=".01"></label>').join('');
+const controls=names.map((_,j)=>el('x'+j));
+function draw(){
+ const [d,p,e,i,c,s]=controls.map((x,j)=>{el('v'+j).textContent=(100*x.value).toFixed(0)+'%';return +x.value});
+ const k=el('kill').checked;
+ const r=el('curve').selectedIndex?(k?.5+.5*p:.8*p):(k?1-.5*(1-p)**2:.8*p*p);
+ const base=r*(.2+e),extra=el('mode').selectedIndex?.5*i*e:.5*i*base;
+ const pos=s*(base+extra),neg=i*e*(1-r)+c,y=pos-neg*(1-d);
+ el('score').textContent=y.toFixed(4)+'　→　'+(100*Math.min(1,Math.max(0,d+.003*y))).toFixed(3)+'%';
+ el('line').setAttribute('d','M26 '+(102-44*(pos-neg))+' L322 '+(102-44*pos));
+ el('point').setAttribute('cx',26+296*d);el('point').setAttribute('cy',102-44*y);
+ el('parts').textContent='回报 '+r.toFixed(4)+'　正面 '+pos.toFixed(4)+'　抵抗后损失 '+(neg*(1-d)).toFixed(4);
+ el('threshold').textContent=neg>pos?'分界点 '+(100*(1-pos/neg)).toFixed(2)+'%':pos>neg?'任何初值下评价都为正。':'评价不会为负。';
+ document.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',JSON.stringify([p,+k,e,i,c])===JSON.stringify(cases[j].slice(1))));
+}
+function choose(j){const [,p,k,e,i,c]=cases[j];el('kill').checked=!!k;[p,e,i,c].forEach((v,n)=>controls[n+1].value=v);draw()}
+cases.forEach(([name],j)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>choose(j);el('presets').append(b)});
+controls[0].value=.15;controls[5].value=1;document.addEventListener('input',draw);choose(3);
+</script></html>

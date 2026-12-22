@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MindTrace（思维轨迹）· 简要说明</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --paper: #f7f9fc;
+      --ink: #17202e;
+      --muted: #526074;
+      --line: #dce3ee;
+      --accent: #1f5ed6;
+      --warn-bg: #fff9f2;
+      --warn-line: #efd7b8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 56px 24px 88px;
+    }
+
+    header {
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 40px;
+    }
+
+    .kicker {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 32px;
+      line-height: 1.25;
+      margin: 0 0 14px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .lead {
+      font-size: 17px;
+      color: #2b384b;
+      margin: 0;
+    }
+
+    nav.toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      margin-top: 22px;
+      font-size: 14px;
+    }
+
+    nav.toc a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+
+    nav.toc a:hover {
+      border-bottom-color: var(--accent);
+    }
+
+    section {
+      margin-bottom: 52px;
+    }
+
+    h2 {
+      font-size: 22px;
+      line-height: 1.35;
+      margin: 0 0 18px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+      font-weight: 700;
+    }
+
+    h3 {
+      font-size: 17px;
+      line-height: 1.4;
+      margin: 26px 0 10px;
+      font-weight: 600;
+    }
+
+    p {
+      margin: 0 0 14px;
+    }
+
+    ul, ol {
+      margin: 0 0 16px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    blockquote {
+      margin: 18px 0;
+      padding: 12px 18px;
+      border-left: 3px solid var(--accent);
+      background: var(--paper);
+      color: #243247;
+    }
+
+    blockquote p:last-child {
+      margin-bottom: 0;
+    }
+
+    .callout {
+      margin: 18px 0;
+      padding: 14px 18px;
+      border: 1px solid var(--warn-line);
+      background: var(--warn-bg);
+      border-radius: 6px;
+      font-size: 15px;
+    }
+
+    .meta-note {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      background: #f1f5fa;
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #1e3350;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 22px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    th, td {
+      border: 1px solid var(--line);
+      padding: 9px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--paper);
+      font-weight: 600;
+      color: #1d2b3e;
+    }
+
+    .diagram-box {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      border-radius: 6px;
+      padding: 18px 14px 14px;
+      margin: 14px 0 18px;
+      overflow-x: auto;
+    }
+
+    .diagram-box svg {
+      display: block;
+      width: 100%;
+      min-width: 620px;
+      height: auto;
+    }
+
+    figure {
+      margin: 22px 0;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    figcaption {
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      background: var(--paper);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 18px 0;
+    }
+
+    .grid-2 figure {
+      margin: 0;
+    }
+
+    .grid-2 figure.portrait img {
+      max-height: 460px;
+      width: auto;
+      margin: 0 auto;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding-top: 24px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 680px) {
+      main { padding: 36px 16px 64px; }
+      h1 { font-size: 26px; }
+      h2 { font-size: 20px; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="kicker">MindTrace · 正式文字与结构稿</div>
+      <h1>MindTrace（思维轨迹）</h1>
+      <p class="lead">一个运行于 ViZDoom 的<strong>可追溯 FPS 智能体实验平台</strong>。角色仅依赖受限感知、两级有限记忆与五维性格自主决策，系统完整保留每帧证据链，支持跨比赛回溯并检出设计缺陷。</p>
+      <p class="meta-note" style="margin-top:12px;">本文档仅包含文字、真实配图与结构图，不作多余美术与动效设计。所有数据均对应当前仓库源码、<code>experiments/hub100/rounds.csv</code>、<code>experiments/v3-live/</code> 及只读审计记录。</p>
+      <nav class="toc" aria-label="目录">
+        <a href="#brief">一、项目简述</a>
+        <a href="#network">二、决策网</a>
+        <a href="#ideas">三、设计脉络（ideas 精简版）</a>
+        <a href="#links">相关文档</a>
+      </nav>
+    </header>
+
+    <section id="brief">
+      <h2>一、项目简述（一分钟省流版）</h2>
+
+      <h3>项目定位</h3>
+      <p>MindTrace 是一个运行于 ViZDoom 的可追溯 FPS 智能体实验平台。每个角色仅能接收受限的第一视角感知与局部事件（无法观察背身，无法直接获知偷袭者身份），并依赖容量有限的两级记忆与五维性格参数（执念、胆量、警觉、距离感、耐心）自主决策，通过效用评价选择行动。</p>
+
+      <h3>核心价值</h3>
+      <p>系统在结构上隔离了<strong>观察者真相</strong>与<strong>角色主观输入</strong>，并完整保存每一帧的感知、记忆变动、候选得分、执行拦截原因与跨局引用链。观察者可在网页工作台中暂停任意时刻，核查“角色为何选择 A 而非 B”，并在换地图、换席位后跨百场比赛回跳至记忆初生的原始帧。</p>
+
+      <figure>
+        <img src="../docs/verification/reunion.png" alt="第三场第 197 刻工作台界面，右侧显示跨局证据链">
+        <figcaption>第三场第 197 刻工作台界面：左侧为第一视角与状态，右侧直接挂载跨局记忆形成与意图来源链接。</figcaption>
+      </figure>
+
+      <h3>已验证的阶段性成果</h3>
+      <ol>
+        <li><strong>五维性格显著拉开行为风格</strong>：在 100 场连续实验 <code>hub100</code>（<code>315,200</code> 个选手采样帧、<code>1,987,328</code> 条跨场证据引用）中，余烬的平均进逼比例为 <code>81.1%</code>，回声为 <code>34.6%</code>。第 100 场结束时，回声仍凭借二级记忆认出第 1 场初遇的三名对手。</li>
+        <li><strong>追溯工具与独立审稿切实发现了实现缺陷</strong>：
+          <ul>
+            <li>游隼第 197 刻看似“同分对峙”，追查发现系 <code>0.1</code> 舍入压平了 <code>15.766933</code> 与 <code>15.660224</code>（差 <code>0.106709</code>）的真实分差；</li>
+            <li>回声第 175 刻原描述为“想起血包后决定去捡”，核实源码与时序后确认顺序相反：先选中近血包，随后才触发主动回忆（<code>7 → 4</code>）；</li>
+            <li>余烬第 631 刻看似“自然改道捡机枪”，核查背包确认其已持有机枪且弹药为 <code>103</code>，改道源自旧版对重复武器硬编码的 <code>8%</code> 需求；</li>
+            <li>独立审稿发现 <code>senses.py</code> 存在视角归因不对称，导致 100 场累计 <code>taken</code>（<code>59,200</code>）较 <code>dealt</code>（<code>76,373</code>）系统性少记 <code>22.5%</code>。</li>
+          </ul>
+        </li>
+        <li><strong>V3 经历—欲望闭环已实跑验收</strong>：基于定制引擎 <code>vizdoom-v3</code>（补齐实发 <code>shot</code>、有效扣血与击杀 <code>contribution</code>）新增 <code>320</code> 场实验（修复 V2、<code>V3·15</code>、<code>V3·0</code> 各百局，另加归因修订 <code>/3</code> 两组各 10 场），共 <code>1,008,640</code> 个采样帧、<code>5,457,479</code> 条候选、<code>56,681,007</code> 条引用（<code>7,370,624</code> 次跨场定位，<code>0</code> 悬空），解码检查 <code>100,864</code> 张画面；Linux <code>109</code> 项测试通过（Windows <code>107</code> 项通过，2 项需 Linux 引擎跳过）。</li>
+        <li><strong>已复核的代表性个案（均基于真实档案）</strong>：
+          <ul>
+            <li><strong>灯塔的第二条命（第 20 场 P1 T489→T1323）</strong>：T489 取得霰弹枪（<code>变化</code> <code>33.9357 → 34.1508</code>，<code>+0.215</code>），T537 阵亡失枪；T1323 面对机枪（<code>8.196983</code>）与探索（<code>8.185787</code>）选中机枪。仅撤销 T489 这一次 <code>+0.215</code> 增长、保持此前 <code>661</code> 个采样动作不变时，T1323 机枪得分降至 <code>8.183161</code> 并改选探索。</li>
+            <li><strong>同为 0 杀 4 死与原有热爱的敏感性</strong>：回声第 31 场（<code>交战 −0.295</code>）与第 83 场（<code>交战 +0.392</code>、<code>杀戮 −1.321</code>）呈反向变化；游隼第 90 场 T1267 在固定其他输入时，若将评价前交战欲望从真实值 <code>33.4542</code> 替换为 <code>15.0</code>，单次结果由升（<code>33.4702</code>）转降（<code>14.9877</code>）。</li>
+            <li><strong>证据不足时的克制（归因修订 <code>/3</code>）</strong>：游隼第 10 场 T1159 投入 <code>166</code> 刻、可证伤害 <code>25 HP</code>，计入匿名命中边界后的净评价区间为 <code>[−0.0790, +0.2874]</code>（跨零），系统暂缓更新，<code>杀戮</code> 维持不变。</li>
+          </ul>
+        </li>
+        <li><strong>无后端交互工作台</strong>：已打包为纯静态网页与单文件离线版，无需本地 Python 或引擎环境，即可直接播放、切视角、查分项与跨场跳转。</li>
+      </ol>
+
+      <div class="callout">
+        <strong>已知局限与待研究偏置（含 V3 实跑负面发现）</strong>
+        <ul style="margin:8px 0 0;">
+          <li><strong>V3 百局中无角色达到 90 分，且「变化」受装备重置偏置明显</strong>：<code>V3·15</code> 第 100 场局末四维（杀戮 / 求生 / 交战 / 变化）分别为余烬 <code>13.16 / 23.96 / 32.63 / 81.87</code>、回声 <code>14.73 / 10.55 / 47.86 / 75.20</code>、游隼 <code>26.62 / 17.98 / 35.71 / 82.21</code>、灯塔 <code>21.86 / 11.97 / 43.32 / 81.32</code>。两组 V3 约 <code>96%</code> 的「变化」净增来自带新增武器槽的记录，其中 <code>47.60%</code>（<code>15</code> 组）与 <code>45.42%</code>（<code>0</code> 组）系死亡重生后重复获得同一武器槽。</li>
+          <li><strong>「交战」存在整体偏增与射速影响</strong>：800 个人场中 35 个「0 杀且有阵亡」人场有 28 次交战上升，但其余 765 个人场亦有 672 次上升，尚不能单凭上升归因于失败本身。</li>
+          <li><strong>复算与验证边界</strong>：全生涯固定输入锁定时，<code>15</code> 组与 <code>0</code> 组分别有 <code>6,046 / 295,191</code> 与 <code>7,566 / 295,755</code> 个采样改选，但此类固定输入复算未重跑后续对局，不能推断最终胜负。归因修订 <code>/3</code> 目前仅完成 20 场复验，尚未进行百局运行。Windows 与 Linux 间仍存在如 <code>32°/33°</code> 的半度显示舍入差异。</li>
+          <li><strong>旧版 V2 基线与环境边界</strong>：原始 <code>hub100</code>（400 个人局末快照）中 <code>求生</code> 占优 <code>316</code> 次、<code>杀戮</code> 与净分呈 <code>−0.598</code> 负相关、第 100 场 <code>意图·*</code> 仅翻转 <code>1.23%</code> 决策；多客户端联机存在非确定性，地图目前为单层平面，<code>sv_weaponstay 0</code> 与武器留原地现象不一致，近端火箭防溅射未计入高速冲脸位移。</li>
+        </ul>
+      </div>
+
+      <h3>相关工作位置</h3>
+      <p>平台思想参考了效用型 AI（Utility AI）、评价理论（EMA）、人格发展框架（TESSERA / Whole Trait Theory）、响应阈值强化以及游戏 AI 回溯调试（Visual Logger / Instant In-Game Scrubbing）。项目当前不宣称提出新算法，核心贡献在于将<strong>受限主观认知、跨局身份延续与可抓虫的证据链</strong>集成于同一高频实时对抗实验台。</p>
+    </section>
+
+    <section id="network">
+      <h2>二、决策网</h2>
+      <p>MindTrace 的决策结构由两张图构成：第一张展示<strong>单次选择如何形成（V2/V3 共用主干）</strong>，第二张展示<strong>经历如何反过来塑造今后的欲望（V3 已实现，归因修订版 <code>/3</code> 暂完成 20 场复验）</strong>。</p>
+
+      <h3>2.1 单次决策生成网（当前 V2 已实现）</h3>
+      <div class="diagram-box" aria-label="单次决策生成网">
+        <svg viewBox="0 0 760 156" xmlns="http://www.w3.org/2000/svg" role="img">
+          <defs>
+            <marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f6482"/>
+            </marker>
+          </defs>
+          <!-- nodes -->
+          <rect x="10" y="46" width="150" height="64" rx="6" fill="#ffffff" stroke="#1f5ed6" stroke-width="1.5"/>
+          <text x="85" y="72" text-anchor="middle" font-size="13" font-weight="600" fill="#17202e">感知 · 记忆</text>
+          <text x="85" y="92" text-anchor="middle" font-size="12" fill="#526074">身体状态 · 性格</text>
+
+          <rect x="218" y="14" width="160" height="54" rx="6" fill="#ffffff" stroke="#b9c7db" stroke-width="1.3"/>
+          <text x="298" y="38" text-anchor="middle" font-size="13" font-weight="600" fill="#17202e">候选选择生成</text>
+          <text x="298" y="56" text-anchor="middle" font-size="12" fill="#526074">基础收益与代价</text>
+
+          <rect x="218" y="88" width="160" height="54" rx="6" fill="#ffffff" stroke="#b9c7db" stroke-width="1.3"/>
+          <text x="298" y="112" text-anchor="middle" font-size="13" font-weight="600" fill="#17202e">欲望与经历</text>
+          <text x="298" y="130" text-anchor="middle" font-size="12" fill="#526074">→ 具体意图</text>
+
+          <rect x="440" y="48" width="128" height="60" rx="6" fill="#ffffff" stroke="#b9c7db" stroke-width="1.3"/>
+          <text x="504" y="83" text-anchor="middle" font-size="13" font-weight="600" fill="#17202e">最终评价</text>
+
+          <rect x="626" y="48" width="118" height="60" rx="6" fill="#edf3fd" stroke="#1f5ed6" stroke-width="1.5"/>
+          <text x="685" y="83" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5ed6">选择</text>
+
+          <!-- edges -->
+          <path d="M 160 66 C 188 66, 190 41, 215 41" fill="none" stroke="#4f6482" stroke-width="1.3" marker-end="url(#arr1)"/>
+          <path d="M 160 90 C 188 90, 190 115, 215 115" fill="none" stroke="#4f6482" stroke-width="1.3" marker-end="url(#arr1)"/>
+          <path d="M 378 41 C 408 41, 410 66, 437 66" fill="none" stroke="#4f6482" stroke-width="1.3" marker-end="url(#arr1)"/>
+          <path d="M 378 115 C 408 115, 410 90, 437 90" fill="none" stroke="#4f6482" stroke-width="1.3" marker-end="url(#arr1)"/>
+          <line x1="568" y1="78" x2="623" y2="78" stroke="#4f6482" stroke-width="1.3" marker-end="url(#arr1)"/>
+        </svg>
+      </div>
+      <p>这一层保持了两条并行支路：<strong>环境与身体</strong>决定“此刻有哪些可选办法、各自的即时得失是什么”；<strong>欲望与过往经历</strong>生成“此刻具体在追求什么（意图）”。两者在<strong>最终评价</strong>处汇合，选出得分最高的行动，并在工作台中保留所有落选方案的分项差距。</p>
+
+      <h3>2.2 经历—欲望闭环网（V3 已实现 · 归因修订版 <code>/3</code> 暂复验 20 场）</h3>
+      <div class="diagram-box" aria-label="经历—欲望闭环网">
+        <svg viewBox="0 0 780 156" xmlns="http://www.w3.org/2000/svg" role="img">
+          <defs>
+            <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f6482"/>
+            </marker>
+            <marker id="arr2dash" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f5ed6"/>
+            </marker>
+          </defs>
+          <rect x="8" y="28" width="108" height="62" rx="6" fill="#ffffff" stroke="#1f5ed6" stroke-width="1.5"/>
+          <text x="62" y="55" text-anchor="middle" font-size="12.5" font-weight="600" fill="#17202e">性格与</text>
+          <text x="62" y="73" text-anchor="middle" font-size="12.5" font-weight="600" fill="#17202e">过去的欲望</text>
+
+          <rect x="138" y="28" width="96" height="62" rx="6" fill="#ffffff" stroke="#b9c7db" stroke-width="1.3"/>
+          <text x="186" y="64" text-anchor="middle" font-size="12.5" font-weight="600" fill="#17202e">具体意图</text>
+
+          <rect x="256" y="28" width="104" height="62" rx="6" fill="#ffffff" stroke="#b9c7db" stroke-width="1.3"/>
+          <text x="308" y="55" text-anchor="middle" font-size="12.5" font-weight="600" fill="#17202e">选择与</text>
+          <text x="308" y="73" text-anchor="middle" font-size="12.5" font-weight="600" fill="#17202e">放弃</text>
+
+          <rect x="382" y="28" width="92" height="62" rx="6" fill="#ffffff" stroke="#b9c7db" stroke-width="1.3"/>
+          <text x="428" y="64" text-anchor="middle" font-size="12.5" font-weight="600" fill="#17202e">实际经历</text>
+
+          <rect x="496" y="22" width="134" height="74" rx="6" fill="#edf3fd" stroke="#1f5ed6" stroke-width="1.5"/>
+          <text x="563" y="48" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f5ed6">经历审视</text>
+          <text x="563" y="67" text-anchor="middle" font-size="11.5" fill="#355078">实现 · 付出</text>
+          <text x="563" y="83" text-anchor="middle" font-size="11.5" fill="#355078">挫败 · 失去</text>
+
+          <rect x="652" y="28" width="118" height="62" rx="6" fill="#ffffff" stroke="#1f5ed6" stroke-width="1.5"/>
+          <text x="711" y="55" text-anchor="middle" font-size="12.5" font-weight="600" fill="#17202e">原有热爱</text>
+          <text x="711" y="73" text-anchor="middle" font-size="12.5" font-weight="600" fill="#17202e">赋予意义</text>
+
+          <line x1="116" y1="59" x2="135" y2="59" stroke="#4f6482" stroke-width="1.3" marker-end="url(#arr2)"/>
+          <line x1="234" y1="59" x2="253" y2="59" stroke="#4f6482" stroke-width="1.3" marker-end="url(#arr2)"/>
+          <line x1="360" y1="59" x2="379" y2="59" stroke="#4f6482" stroke-width="1.3" marker-end="url(#arr2)"/>
+          <line x1="474" y1="59" x2="493" y2="59" stroke="#4f6482" stroke-width="1.3" marker-end="url(#arr2)"/>
+          <line x1="630" y1="59" x2="649" y2="59" stroke="#4f6482" stroke-width="1.3" marker-end="url(#arr2)"/>
+
+          <!-- feedback loop -->
+          <path d="M 711 90 L 711 128 L 62 128 L 62 93" fill="none" stroke="#1f5ed6" stroke-width="1.5" marker-end="url(#arr2dash)"/>
+          <rect x="330" y="116" width="124" height="22" rx="4" fill="#f7f9fc"/>
+          <text x="392" y="131" text-anchor="middle" font-size="12" font-weight="600" fill="#1f5ed6">塑造今后的欲望</text>
+        </svg>
+      </div>
+      <p>经历审视包含四个问题：追求得到了怎样的实现？为此主动付出了什么？承受了怎样的挫败？失去了哪些原有的机会？</p>
+      <p>与旧版 V2 直接按“事件类型 → 拉向共同目标值”更新欲望不同，V3 在“实际经历”与“欲望变化”之间加入了<strong>经历审视</strong>（<code>pursuit.py</code> 与 <code>growth.py</code>）：物理上相同的事件（例如一次击杀或一次死亡），因主体此前追求什么、付出多少、放弃了什么以及原有的热爱程度不同，会留下不同的长期痕迹。</p>
+
+      <h3>工程实现对应与已知边界（简要对照）</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:24%;">概念节点</th>
+            <th style="width:28%;">对应模块</th>
+            <th>当前状态 / 边界</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>感知、记忆、身体状态</td>
+            <td><code>senses.py</code> / <code>memory.py</code> / <code>mind_transfer.py</code> / <code>vizdoom-v3</code></td>
+            <td>已实现；V3 引擎补齐实发 <code>shot</code>、有效扣血与击杀 <code>contribution</code>（2,063 次击杀中 2,034 次有贡献回执）；匿名命中 7,759 条不倒填对象；<code>gone</code> 判定在 <code>d &lt; 26</code> 与 <code>[26, 48]</code> 仍有误核销与盲区</td>
+          </tr>
+          <tr>
+            <td>候选生成与基础收益/代价</td>
+            <td><code>brain.py</code>（含 <code>_en_route</code>）</td>
+            <td>已实现；<code>via</code> 切换尚未计入 <code>retarget</code> 惩罚，与 <code>追踪</code> 组合时仍可能继承 <code>fire=False</code></td>
+          </tr>
+          <tr>
+            <td>欲望、经历审视与具体意图</td>
+            <td><code>motives.py</code> / <code>value.py</code> / <code>pursuit.py</code> / <code>growth.py</code></td>
+            <td>V3 已实现并在 320 场中验收；归因修订 <code>/3</code> 已处理余发、延迟火箭与跨零不确定区间暂缓，但尚无百局数据；「变化」约 96% 净增来自新增武器槽</td>
+          </tr>
+          <tr>
+            <td>选择与执行</td>
+            <td><code>brain.py</code> / <code>body.py</code> / <code>recording.py</code></td>
+            <td>已实现；内部全精度排序，选择后触发 <code>recall</code>；<code>rocket_guard</code> 未计入高速逼近位移；个人记录与观察者真相分离归档</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="ideas">
+      <h2>三、设计脉络（<code>ideas.html</code> 正式精简版）</h2>
+
+      <h3>开场：一只被错过的血包</h3>
+      <blockquote>
+        <p>录像中，一名生命值仅剩 <code>17</code> 点的角色跑过拐角，没有回头。数秒之前，他刚刚经过一只医疗包。<br><strong>他没有看见，没有在意，还是已经忘记了？</strong></p>
+      </blockquote>
+      <p>录像只能呈现移动轨迹，而 MindTrace 希望沿着同一条时间线，还原做出这一选择时的感知、记忆与权衡过程。</p>
+
+      <h3>第一节：属性与规则、两级记忆及主客观隔离</h3>
+      <p>项目的最初灵感源自《旷野之息》的化学系统：若逐对编写“火把点燃草”“火把点燃木板”，换用一根同样燃烧的树枝便会失效。更稳妥的做法是赋予对象“可燃”“燃烧”等基础属性，令规则仅依据属性交互。在射击游戏场景中，这意味着减少“残血必逃”“勇敢必冲”的预设剧本，由少量规则与属性碰撞产生行为。</p>
+      <p>随后引入了来自《矮人要塞》的记忆观念：两名角色面对同一条空走廊，若一人刚见敌人消失、另一人刚在拐角受击，走廊对两者的意义便截然不同。为此，每个角色维护受限的<strong>两级记忆</strong>：</p>
+      <ul>
+        <li><strong>一级记忆（<code>12</code> 槽）</strong>：保存近期事件与空间位置。首次注意按优先级插队，队满挤出队尾；独立重遇直接置顶；主动回忆时位置减半并向上取整；<strong>系统遍历读取时队列顺序保持不变</strong>，避免算法本身扰动记忆。</li>
+        <li><strong>二级记忆（<code>24</code> 槽）</strong>：一次拐角受击记录的是单个事件；当独立遭遇达到 <code>3</code> 次后，记录晋升为二级经验。它不再保留会过时的地图坐标，而是沉淀“此人有多危险、双方交锋几何”的长期认知。局内重生保留经验，跨场切换地图时清空空间位置，仅允许人物与过往经历随个体进入下一场比赛。</li>
+      </ul>
+      <p>在信息边界上，引擎记录全局真相，但每位角色仅获得主观可见部分。例如正面发射的火箭弹擦过角色并在背后墙壁爆炸时，射手获得命中反馈，背身受击者仅感知掉血与冲击方向，隔壁房间中的第三人只听见爆炸声。</p>
+
+      <div class="grid-2">
+        <figure>
+          <img src="../docs/verification/hub-plan.png" alt="北环·转运枢纽地图俯视图">
+          <figcaption>北环·转运枢纽（<code>MAP04</code>，<code>2304 × 1536</code>）俯视图：对角仓区、错位门洞与多出口通道。</figcaption>
+        </figure>
+        <figure>
+          <img src="../docs/verification/map04-views.jpg" alt="北环·转运枢纽第一视角实景">
+          <figcaption>北环·转运枢纽第一视角实景采样。</figcaption>
+        </figure>
+      </div>
+
+      <h3>第二节：克制、五个参数与长期欲望</h3>
+      <p>在机制不断扩张的过程中，设计一度踩下刹车，决定收敛为五个核心性格参数：<strong>执念、胆量、警觉、距离感、耐心</strong>。期间曾尝试移除“距离感”，令交战距离完全由武器与局势决定；但因偏好本身的独立价值——<em>“喜欢近距离交战；若条件不适合，则设法使其适合”</em>——该参数得以保留。</p>
+      <p>此外，设计希望引入四种可共存且不归一化的欲望（杀戮、求生、交战、变化），但避免将创建面板从五个参数扩充至九个。因此决定令第一批个体从共同的中性值出发，由后续经历塑造变化。即使出现一名战绩 <code>0 杀 17 死</code> 的角色，系统仍保留其在第十八次出生时继续渴望交战的可能。</p>
+
+      <h3>第三节：追溯工具带来的三次自我修正</h3>
+      <p>在可运行版本诞生后，追溯工作台并未仅用于证明设计成立，反而连续纠正了设计者的主观解读：</p>
+      <ol>
+        <li><strong>时序反转（第 175 刻）</strong>：早期叙述将回声的行动概括为“想起医疗包后决定去捡”。回查代码与日志确认，实际顺序是<strong>先选中医疗包，随后才触发主动回忆（第 <code>7</code> 位升至第 <code>4</code> 位）</strong>。</li>
+        <li><strong>数值假平局（第 197 刻）</strong>：游隼在面对回声时的接近决定，初看像“两人隔空对峙”；进一步追查归因为 <code>15.7</code> 同分按候选生成顺序决胜；取消评分舍入后确认，原始得分为 <strong><code>15.766933</code> 与 <code>15.660224</code>（相差 <code>0.106709</code>）</strong>，系 <code>0.1</code> 舍入压平了真实差距。</li>
+        <li><strong>固定收益误导（第 631 刻）</strong>：余烬追击期间改道经由机枪，一度被解读为位置变化激发的合理权衡；核对背包与配置后确认，其当时已持有机枪且弹药达 <code>103</code> 发，改道源于旧版对重复武器硬编码的 <code>8%</code> 需求。</li>
+      </ol>
+      <blockquote>
+        <p>追溯一个选择，有时会一路追到设计者自己。</p>
+      </blockquote>
+
+      <div class="grid-2">
+        <figure>
+          <img src="../docs/verification/hub-desk.png" alt="北环·转运枢纽工作台实录">
+          <figcaption>工作台实录：同步展示视角/地图、采用办法、候选得分与执行状态。</figcaption>
+        </figure>
+        <figure class="portrait">
+          <img src="../docs/verification/desk-390.png" alt="手机端工作台第 39 刻，显示瞄准偏差过大未开火">
+          <figcaption>手机端记录：身体执行层明确标出“瞄准偏差过大，未按下攻击键”。</figcaption>
+        </figure>
+      </div>
+
+      <h3>第四节：百局实验与当前转向</h3>
+      <p>在 <code>hub100</code> 百局连续实验中，第 100 场的回声成功凭借<strong>二级记忆</strong>认出了游隼、余烬与灯塔，并可沿证据链一路回跳至第 1 场初遇。五维性格亦拉开了稳定的行动风格差异（进逼比例 <code>81.1%</code> 对比 <code>34.6%</code>）。</p>
+      <p>然而，预期的欲望分化并未出现：旧版公式将四名角色长期压制在 <code>47%–68%</code> 区间，<code>求生</code> 在 <code>400</code> 个局末快照中占优 <code>316</code> 次，场间相关性接近零，<code>杀戮</code> 欲望更与当场净分呈 <code>-0.598</code> 负相关。随后一轮独立盲审进一步揭示：<code>Slot.danger</code> 存在 <code>22.5%</code> 的视角归因低估偏置，且 <code>意图·*</code> 在第 100 场仅翻转了 <code>1.23%</code> 的选择。</p>
+      <p>这些负面证据推动了 V3 的概念收敛：</p>
+      <ul>
+        <li>区分<strong>性格</strong>（倾向于如何追求）、<strong>欲望</strong>（认为何物值得长期追求）、<strong>意图</strong>（此刻具体追求什么）与<strong>身体需求</strong>（当前缺乏什么），不再令欲望退化为“第五种意图”；</li>
+        <li>将<strong>执念</strong>收敛至意图持续性（抵抗自然消退的能力），与转移阻力、长期偏好可塑性区分讨论；</li>
+        <li>将第四项欲望由“改善自身状态”拓展为<strong>变化</strong>（增加未来有价值的可能性，保留改变处境的选择）；</li>
+        <li>坚持<strong>“不规定结局，不等于不规定物理定律”</strong>：后续 V3 将先完成欲望影响力消融、<code>Slot.danger</code> 修正与经历提取审计，再验证新的动力学法则。</li>
+      </ul>
+
+      <h3>第五节：V3 实跑与「失去霰弹枪以后」</h3>
+      <p>V3 闭环随后在定制引擎 <code>vizdoom-v3</code> 上完成实跑验收：两批共 <code>320</code> 场（修复 V2、<code>V3·15</code>、<code>V3·0</code> 各百局，另加归因修订 <code>/3</code> 两组各 10 场），合计 <code>1,008,640</code> 个采样帧、<code>56,681,007</code> 条引用零悬空。其中最直观的跨命因果案例来自第 20 场灯塔（P1）：</p>
+      <ul>
+        <li><strong>T429 → T489</strong>：往霰弹枪移动并新增武器槽 3 与 20 发弹药，<code>变化</code> 从 <code>33.9357</code> 增至 <code>34.1508</code>（<code>+0.215</code>）；</li>
+        <li><strong>T537 → T573</strong>：阵亡并重生，失去该霰弹枪；</li>
+        <li><strong>T1289 → T1323</strong>：目击机枪并作出边缘决定（机枪 <code>8.196983</code> vs 探索 <code>8.185787</code>）。</li>
+      </ul>
+      <p>保持全部私人观察与此前 <code>661</code> 个采样动作不变，仅撤销第 489 刻那一次 <code>+0.215</code> 的欲望增长，机枪得分即降至 <code>8.183161</code> 并改选探索。系统并未编写“上一条命捡过霰弹枪，下一条命更愿捡机枪”的规则；这一跨命影响由欲望闭环自然涌现。同时，V3 也诚实暴露了需要继续修正的偏置：无角色达到 90 分、约 <code>96%</code> 的「变化」净增来自新增武器槽（其中 <code>45–48%</code> 来自重生后重拾），以及「交战」整体偏增。</p>
+
+      <figure>
+        <img src="../experiments/v3-live/beacon/preview.png" alt="灯塔第 20 场六次独立复算交互页预览">
+        <figcaption>灯塔第 20 场复算预览：分别撤销单次欲望更新后，机枪与探索得分对比及 T1323 首选转向。</figcaption>
+      </figure>
+    </section>
+
+    <footer id="links">
+      <p><strong>关联文件（均保留原样，未作覆盖）：</strong>
+        <a href="ideas.html">原始手记（ideas.html）</a> ·
+        <a href="mindtrace-final.html">精排设计手记（mindtrace-final.html）</a> ·
+        <a href="mindtrace-logic.html">技术展示与嵌入式工作台（mindtrace-logic.html）</a> ·
+        <a href="../experiments/hub100/index.html">V2 百局报告（hub100）</a> ·
+        <a href="../START_V3.md">V3 入口说明（START_V3.md）</a> ·
+        <a href="../experiments/v3-live/beacon/index.html">灯塔复算页（beacon）</a> ·
+        <a href="../experiments/v3-live/report/index.html">V3 四组百局（report）</a> ·
+        <a href="../experiments/v3-live/revision/report/index.html">归因修订复验（revision）</a>
+      </p>
+    </footer>
+  </main>
+</body>
+</html>

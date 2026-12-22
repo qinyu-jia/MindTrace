@@ -1,0 +1,101 @@
+{
+  "events": [
+    {
+      "seq": 5,
+      "tic": 108,
+      "kind": "fire",
+      "actor": 1,
+      "target": 0,
+      "x": 220.0,
+      "y": 0.0,
+      "vx": 0.0,
+      "vy": 0.0,
+      "dx": 0.0,
+      "dy": 0.0,
+      "yaw": 0.0,
+      "origin_valid": 1,
+      "amount": 0,
+      "splash": 0
+    },
+    {
+      "seq": 6,
+      "tic": 109,
+      "kind": "fire",
+      "actor": 3,
+      "target": 0,
+      "x": -220.0,
+      "y": 0.0,
+      "vx": 0.0,
+      "vy": 0.0,
+      "dx": 0.0,
+      "dy": 0.0,
+      "yaw": 0.0,
+      "origin_valid": 1,
+      "amount": 0,
+      "splash": 0
+    },
+    {
+      "seq": 7,
+      "tic": 112,
+      "kind": "damage",
+      "actor": 1,
+      "target": 2,
+      "x": 16.0,
+      "y": 0.0,
+      "vx": 0.0,
+      "vy": 0.0,
+      "dx": 0.0,
+      "dy": 0.0,
+      "yaw": 180.0,
+      "origin_valid": 1,
+      "amount": 10,
+      "splash": 0
+    },
+    {
+      "seq": 8,
+      "tic": 113,
+      "kind": "damage",
+      "actor": 3,
+      "target": 2,
+      "x": -17.25,
+      "y": 0.0,
+      "vx": -1.25,
+      "vy": 0.0,
+      "dx": 0.0,
+      "dy": 0.0,
+      "yaw": 180.0,
+      "origin_valid": 1,
+      "amount": 10,
+      "splash": 0
+    }
+  ],
+  "slots": [
+    2,
+    1,
+    0
+  ],
+  "capture": 113,
+  "hurts": [
+    {
+      "type": "hurt",
+      "tic": 112,
+      "name": "受伤",
+      "yaw": 0.0,
+      "amount": 10,
+      "source": null,
+      "strength": ""
+    },
+    {
+      "type": "hurt",
+      "tic": 113,
+      "name": "受伤",
+      "yaw": 180.0,
+      "amount": 10,
+      "source": null,
+      "strength": ""
+    }
+  ],
+  "visible": [],
+  "passed": false,
+  "error": "Traceback (most recent call last):\n  File \"/mnt/c/projects/MindTrace/tools/probe_engine_v2.py\", line 272, in <module>\n    PROBES[name](case)\n  File \"/mnt/c/projects/MindTrace/tools/probe_engine_v2.py\", line 150, in double_hit\n    assert len({e['tic'] for e in hurts})==1\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}
