@@ -94,3 +94,10 @@ neoevo/             简明介绍页（mindtrace-brief.html）与历史设计手�
 - `experiments/v3-live/report/episodes.csv`（约 18 MB）及运行期日志 / `staging/` 临时文件
 
 若需分发完整离线展示包或精选比赛档案，建议作为 **GitHub Release** 附件上传。
+
+## 上游项目、致谢与协议
+
+- **上游引擎**：本项目构建于 [ViZDoom](https://github.com/Farama-Foundation/ViZDoom)（补丁基线：`1.3.3`）。本仓库仅包含 `engine/*.patch` 补丁文件，不分发 ViZDoom 二进制或源码包。
+- **游戏资源**：实验运行依赖 ViZDoom 随包提供的 [Freedoom](https://freedoom.github.io/) 资源；本仓库不包含任何 `.wad` / `.pk3` 游戏数据文件。
+- **设计启发**：相关观念参考了《塞尔达传说：旷野之息》的化学系统、《矮人要塞》的记忆与历史观念，以及效用型 AI（Utility AI）、评价理论（EMA）与人格发展研究（TESSERA / Whole Trait Theory）。
+- **开源协议**：仓库根目录的 `MIT` 协议仅适用于 MindTrace 自有代码与文档；上述上游项目及第三方资源仍各自遵循其原有协议。
